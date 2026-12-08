@@ -1,0 +1,1005 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ON ME</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap">
+<style>
+:root{--bg:#F5F0E7;--mist:#EFF0EE;--ink:#343434;--cocoa:#3A302C;--blue:#A8957C;--blue-ink:#6E5B47;--line:#d6d6d1;--sub:#66635f;color-scheme:light;
+ --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--serif:"Cormorant Garamond","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans)}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{color:var(--cocoa);line-height:1.35;margin:0 0 .6em;text-wrap:balance;font-weight:500}
+h1{font-size:clamp(24px,3.4vw,34px)} h2{font-size:21px} h3{font-size:16px}
+.en{font-family:var(--serif);font-weight:500;letter-spacing:.01em}
+h1.en{font-size:clamp(34px,5vw,52px);line-height:1.1}
+h2.en{font-size:30px}
+p{margin:0 0 1em;max-width:42em}
+.sub{color:var(--sub);font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section.block{padding-block:48px;border-top:1px solid var(--line)}
+main>.wrap:first-child{padding-top:28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:30}
+:focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+header .bar{display:flex;align-items:center;gap:24px;min-height:60px}
+.logo{font-family:var(--serif);font-size:27px;letter-spacing:.16em;text-decoration:none;color:var(--cocoa);white-space:nowrap}
+nav.main{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-size:14px;padding:6px 0;border-bottom:1px solid transparent}
+nav.main a[aria-current]{border-color:var(--cocoa)}
+.cartlink{text-decoration:none;white-space:nowrap;font-size:14px}
+#menubtn{display:none}
+@media(max-width:1180px){#menubtn{display:inline-block;margin-left:auto}header .bar{flex-wrap:wrap;gap:12px}
+ nav.main{display:none;order:9;width:100%;margin:0;flex-direction:column;gap:0;padding-bottom:10px;max-height:70vh;overflow:auto}
+ nav.main.open{display:flex}nav.main a{padding:11px 0;border-bottom:1px solid var(--line)}}
+/* 圖片：一律 4:3、滿版、無邊框、無內距 */
+.ph{display:block;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--mist);padding:0;border:0;margin:0}
+.ph img{display:block;width:100%;height:100%;object-fit:contain;border:0}
+.ph.missing{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--sub);line-height:1.5}
+.ph.missing b{font-weight:500;letter-spacing:.12em}
+.grid{display:grid;gap:36px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:720px){.grid,.grid.three{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:start}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:36px;align-items:end;padding-bottom:40px}
+@media(max-width:860px){.split,.hero{grid-template-columns:minmax(0,1fr)}.hero>.ph{order:-1}}
+.pcard h3{margin:14px 0 2px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.was{text-decoration:line-through;color:var(--sub);margin-right:8px;font-weight:400}
+.tag{font-size:11px;letter-spacing:.1em;background:var(--cocoa);color:#fff;padding:1px 8px;margin-right:6px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+button,.btn{font:inherit;cursor:pointer;min-height:44px;padding:8px 20px;border:1px solid var(--cocoa);background:transparent;color:var(--cocoa);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.solid,button.solid{background:var(--cocoa);color:#fff}
+button.link{border:0;padding:0 4px;text-decoration:underline;min-height:32px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.opts button{border-color:var(--line);padding:6px 14px;font-size:14px}
+.opts button[aria-pressed=true]{border-color:var(--cocoa);background:var(--cocoa);color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:560px){.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.thumbs button{display:block;border:0;padding:0 0 4px;min-height:0;border-bottom:3px solid transparent;font-size:11px;line-height:1.8}
+.thumbs button[aria-pressed=true]{border-bottom-color:var(--cocoa)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--sub);white-space:nowrap}
+thead th,thead td{border-bottom:1px solid var(--cocoa);color:var(--cocoa);white-space:normal}
+table.cmp{min-width:calc(110px + var(--n)*190px);table-layout:fixed}
+table.cmp th:first-child{width:110px;position:sticky;left:0;background:var(--bg);z-index:1}
+table.cmp td,table.cmp thead td{padding-right:16px}
+tr.diff th::after{content:" •";color:var(--blue-ink)}
+.na{color:#8a5a2b}
+label{display:block;font-size:13px;margin-bottom:4px}
+input,select,textarea{font:inherit;width:100%;min-height:44px;padding:8px 10px;border:1px solid #b9b9b3;background:#fff;color:var(--ink)}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;accent-color:var(--cocoa);vertical-align:-3px;margin-right:8px}
+input[type=number]{width:90px}
+.field{margin-bottom:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.err{color:#9b2c2c;font-size:13px}
+.note{background:var(--mist);padding:14px 18px;margin:0 0 20px}
+.empty{padding:34px 0;border-block:1px solid var(--line);color:var(--sub)}
+.anchors{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0;border-block:1px solid var(--line);margin:32px 0}
+.anchors button{border:0;padding:0;min-height:32px;font-size:13px}
+.cartrow{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:600px){.cartrow{grid-template-columns:110px minmax(0,1fr)}.cartrow>:last-child{grid-column:2}}
+.total td{font-size:18px;color:var(--cocoa);border-bottom:0}
+.zones{display:grid;gap:2px;grid-template-columns:repeat(var(--z),minmax(0,1fr));background:var(--cocoa);padding:2px}
+.zone{background:var(--mist);min-height:150px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.zone.main{grid-column:1/-1;min-height:190px;flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+.zone>span{width:100%;font-size:12px;color:var(--sub)}
+.zone button{background:#fff;border-color:var(--blue);font-size:13px;padding:4px 10px}
+dl.qa dt{font-weight:500;color:var(--cocoa);margin-top:16px}dl.qa dd{margin:2px 0 0}
+blockquote{margin:0 0 1em;font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.35;color:var(--cocoa);max-width:30em}
+footer{border-top:1px solid var(--cocoa);margin-top:48px;padding-block:32px;font-size:13px}
+footer .cols{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--cocoa);color:#fff;padding:10px 18px;z-index:40;max-width:calc(100% - 32px);width:max-content}
+#toast a{margin-left:12px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.stars{color:#8a6a3b;letter-spacing:.1em}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;margin-bottom:18px}
+.sample{background:var(--mist);padding:18px}.sample p{margin:0 0 8px}
+.sample .flag{font-size:12px;color:#fff;background:#8A7660;display:inline-block;padding:1px 8px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--mist);padding:18px;font-size:13px}
+.steps li b{display:block;font-size:15px;color:var(--cocoa);font-weight:500}.steps li b::before{content:counter(s) ". "}
+footer{background:#3A302C;color:#F5F0E7;border:0;padding-block:0}
+footer .logo{color:#F5F0E7}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fcol{padding:28px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.fcol h2{font-size:14px;color:inherit;margin:0 0 6px}
+.fbase{padding:18px 20px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+footer :focus-visible{outline-color:currentColor}
+@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tools{display:flex;gap:14px;font-size:14px;white-space:nowrap}.tools a{text-decoration:none}
+@media(min-width:1181px){header .bar{gap:18px}nav.main{gap:14px}}
+@media(max-width:1180px){.tools{width:auto}}
+@media(max-width:520px){.tools{order:5;width:100%;justify-content:flex-end;padding-bottom:8px}}
+/* 滿版主視覺（沿用原始 2:1 橫幅，是全站唯一非 4:3 的版位） */
+.hero-full{position:relative;height:min(100svh,max(560px,56vw));min-height:520px;overflow:hidden;background:#3A302C;color:#fff}
+.hero-full>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero-full::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,22,18,.66),rgba(30,22,18,.22) 42%,transparent 62%),linear-gradient(180deg,rgba(30,22,18,.45),transparent 22%)}
+.light{position:absolute;inset:-15%;z-index:1;pointer-events:none;mix-blend-mode:soft-light;opacity:.9;
+ background:radial-gradient(ellipse 9% 22% at 18% 30%,#fff7e6 0,transparent 70%),radial-gradient(ellipse 7% 26% at 31% 18%,#fff2d8 0,transparent 70%),radial-gradient(ellipse 12% 18% at 40% 55%,#ffeac2 0,transparent 70%),linear-gradient(115deg,transparent 30%,rgba(255,240,210,.8) 40%,transparent 46%,rgba(255,240,210,.55) 54%,transparent 62%)}
+.hero-copy{position:absolute;z-index:2;left:max(24px,6vw);bottom:9%;max-width:calc(100% - 48px)}
+.hero-copy h1{color:#fff;font-size:clamp(44px,6.4vw,92px);line-height:1.02;margin-bottom:18px;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.hero-copy .credit{font-size:12px;opacity:.9;margin:0}
+.btn.on-dark{border-color:#fff;color:#fff}.btn.solid2{background:#F5F0E7;color:#3A302C}
+@media(max-width:640px){.hero-full{height:min(86svh,170vw)}.hero-full>img{object-position:68% 30%}.hero-full::after{background:linear-gradient(0deg,rgba(30,22,18,.85),rgba(30,22,18,.2) 52%,transparent 70%)}.hero-copy{bottom:5%;left:20px}}
+@media(prefers-reduced-motion:no-preference){.light{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:translate(-3%,-1%)}to{transform:translate(4%,2%)}}}
+@media(min-width:1181px){body.is-home header{position:fixed;left:0;right:0;background:transparent;border-color:transparent;color:#fff;transition:background .2s}body.is-home header .logo{color:#fff}
+ body.is-home header.solidbar{background:var(--bg);color:var(--ink);border-color:var(--line)}body.is-home header.solidbar .logo{color:var(--cocoa)}}
+section.block.first{border-top:0}
+.cardcap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.cardcap em{font-style:normal;color:#8a5a2b}
+button.wish{border:0;padding:0;min-height:36px;font-size:13px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 32px 14px 0;position:relative;list-style:none;color:var(--cocoa)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:14px;margin:0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px;border-block:1px solid var(--cocoa)}
+.figs div{padding:14px 12px 14px 0}.figs dt{font-size:12px;color:var(--sub)}.figs dd{margin:4px 0 0;font-size:17px;color:var(--cocoa)}
+.fitwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.sizefig{margin:0;color:var(--cocoa)}.sizefig svg{display:block;width:100%;height:auto;max-width:360px}
+.sizefig.none{background:var(--mist);padding:48px 20px;text-align:center}
+.items{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 8px;color:var(--cocoa)}
+.items li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fitwrap{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.buybar{display:none}
+@media(max-width:700px){.buybar{display:flex;position:fixed;z-index:15;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--cocoa);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;font-size:13px;line-height:1.4}
+ body.is-product footer{padding-bottom:70px}body.is-product #toast{bottom:90px}}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.cats button{display:block;border:0;padding:0 0 10px;border-bottom:3px solid transparent;text-align:left}
+.cats button>span:last-child{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}.cats small{color:var(--sub)}
+.cats button[aria-pressed=true]{border-bottom-color:var(--cocoa)}
+.filterline{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.filterline>span{font-size:13px;color:var(--sub);line-height:40px}
+.pills,.colorpick{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{border:0;border-radius:99px;background:var(--mist);min-height:40px;padding:4px 18px;font-size:14px}
+.pills button[aria-pressed=true]{background:var(--cocoa);color:#fff}
+.colorpick button{border:0;padding:0 4px;min-height:40px;flex-direction:column;gap:4px;min-width:52px;font-size:12px}
+.colorpick i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.colorpick em{font-style:normal;color:var(--sub)}
+.colorpick button[aria-pressed=true] i{outline:2px solid var(--cocoa);outline-offset:3px}.colorpick button[aria-pressed=true] em{color:var(--cocoa)}
+.searchline{margin:8px 0 18px;max-width:420px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{border:0;border-bottom:1px solid #8f8a85;background:transparent;border-radius:0;padding-left:2px}
+textarea{background:var(--mist);border:0;padding:12px}
+input:focus,textarea:focus{border-color:var(--cocoa)}
+input[aria-invalid=true]{border-bottom:2px solid #9b2c2c}
+input[type=file]{border:0;background:var(--mist);padding:14px}
+input[type=file]::file-selector-button{font:inherit;border:0;background:var(--cocoa);color:#fff;padding:6px 14px;margin-right:12px;cursor:pointer}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-size:13px;margin-bottom:8px;padding:0}
+.starpick{display:flex}.starpick button{border:0;padding:0 4px;font-size:30px;color:#c7c3bc;min-width:44px}.starpick button.lit{color:#8a6a3b}
+.stepper{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px;counter-reset:c}
+.stepper li{counter-increment:c;border-top:3px solid var(--line);padding-top:8px;font-size:13px;color:var(--sub)}
+.stepper li::before{content:counter(c) "　"}.stepper li.done,.stepper li[aria-current]{border-color:var(--cocoa);color:var(--cocoa)}
+.shipbar{background:var(--mist);padding:14px 18px;margin-bottom:20px}.shipbar p{margin:0 0 8px}
+.meter{height:6px;background:#dedcd7}.meter i{display:block;height:100%;background:#8A7660}.meter.over i{background:#9b2c2c}
+.freeship{background:var(--cocoa);color:#fff;padding:14px 18px;max-width:none}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 24px;max-width:640px}.progress i{height:3px;background:var(--line)}.progress i.on{background:var(--cocoa)}
+.choices{max-width:640px;margin-bottom:16px}
+.choices button{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:18px 14px;gap:0 12px}
+.choices button span{font-size:22px}.choices small{grid-column:1;font-size:13px;color:var(--sub)}.choices i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal}
+.choices button:hover,.choices button[aria-pressed=true]{background:var(--mist)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.bagsvg{display:block;width:100%;height:auto;max-height:520px}
+.verdict{padding:12px 16px;background:var(--mist)}.verdict.yes{background:#dbe5dc}.verdict.maybe,.verdict.unknown{background:#efe6d2}.verdict.no{background:#f0dcd8}
+.sim .zones{margin-top:14px}.sim .zone,.sim .zone.main{min-height:80px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-bottom:14px}
+.palette button{flex-direction:column;gap:2px;border:0;background:var(--mist);padding:12px 4px;font-size:13px;line-height:1.4}
+.palette button[aria-pressed=true]{background:#c9d2da}.palette small{color:var(--sub);font-size:11px}
+.palette b{font-weight:500;font-size:11px}.palette b.yes{color:#2f6140}.palette b.maybe,.palette b.unknown{color:#7a5a17}.palette b.no{color:#9b2c2c}
+.steps{gap:0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.steps li{background:transparent;border-top:2px solid var(--cocoa);padding:20px 14px 8px 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--cocoa)}
+.textbtn{border:0;background:none;text-decoration:underline;padding:0 8px}
+.bagviews figure{margin:0}.bagviews figcaption{font-size:12px;color:var(--sub);text-align:center}.bagviews.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.verdict.est{background:#dbe5dc}.palette b.est{color:#3d6b66}
+
+.xfig{margin:0 0 14px}.xray{position:relative}.xray .ph{display:block}.xray svg{position:absolute;inset:0;width:100%;height:100%}
+.xfig figcaption{font-size:12px;color:var(--sub);margin-top:8px}
+.fitwrap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:860px){.fitwrap{grid-template-columns:minmax(0,1fr)}}
+.legend{list-style:none;padding:0;margin:0 0 14px;counter-reset:n;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.legend li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.legend li::before{content:counter(n);grid-row:1/3;width:22px;height:22px;border-radius:50%;background:var(--cocoa);color:#fff;font-size:12px;display:grid;place-items:center}
+.legend small{font-size:11px;color:var(--sub)}
+
+.pocketrow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.pocket{margin:0;max-width:48%}.pocket svg,.topview svg{display:block;width:100%;height:auto}
+.pocket figcaption,.topview figcaption{font-size:12px;color:var(--sub);margin-top:6px}.topview{margin:0 0 14px}
+.zonetable{width:100%;margin-bottom:12px}.zonetable th{white-space:nowrap;vertical-align:top;width:1%;padding-right:14px}
+.zonetable td span{display:inline-grid;grid-template-columns:24px auto;column-gap:6px;align-items:center;margin:0 16px 8px 0;vertical-align:top}
+.zonetable td b{grid-row:1/3;width:22px;height:22px;border-radius:50%;background:var(--cocoa);color:#fff;font-size:12px;font-weight:500;display:grid;place-items:center}
+.zonetable td small{font-size:11px;color:var(--sub)}
+.planned{font-size:11px;color:var(--sub);border-bottom:1px dotted var(--sub);white-space:nowrap}
+.fitwrap.text{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}@media(max-width:860px){.fitwrap.text{grid-template-columns:minmax(0,1fr)}}.notes{max-width:760px;line-height:1.9}.note{background:var(--mist);padding:12px 16px}
+
+/* 服務與協助：滿版藍底半透明橫條 */
+.svc-band{background:linear-gradient(rgba(70,94,114,.9),rgba(70,94,114,.9)),url(assets/campaign/hero_cafe_wide.webp) center 40%/cover;color:#fff;padding:56px 0;margin-top:24px;-webkit-backdrop-filter:blur(2px)}
+.svc-band h2{color:#fff;margin-bottom:28px}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid rgba(255,255,255,.45)}
+.svc li+li{border-left:1px solid rgba(255,255,255,.45)}
+.svc a{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:26px 24px;min-height:150px;color:#fff;text-decoration:none;height:100%;box-sizing:border-box}
+.svc b{font-size:19px;font-weight:500}.svc span{font-size:14px;color:rgba(255,255,255,.88)}.svc i{font-style:normal;font-size:20px}
+.svc a:hover,.svc a:focus-visible{background:rgba(255,255,255,.12)}
+@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.svc li+li{border-left:0;border-top:1px solid rgba(255,255,255,.45)}.svc a{min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;padding:20px 4px}.svc i{grid-column:2;grid-row:1/3;align-self:center}}
+
+/* 文字閱讀：段落分區、標籤與提示 */
+section.block h2{font-size:24px}
+section.block p,section.block li{font-size:16px;line-height:1.95}
+section.block p{max-width:36em}
+.is-product section.block{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:48px;align-items:start}
+.is-product section.block>h2{grid-column:1;position:sticky;top:88px;margin:0;padding-top:4px;border-top:3px solid var(--cocoa);padding-top:14px}
+.is-product section.block>*:not(h2){grid-column:2}
+@media(max-width:860px){.is-product section.block{display:block}.is-product section.block>h2{position:static;margin-bottom:16px}}
+#intro p{font-size:18px;line-height:2;max-width:32em}
+section.block h3{font-size:17px;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--blue)}
+section.block h3:first-of-type{margin-top:0}
+section.block th{color:var(--cocoa);font-weight:500;background:var(--mist);padding-left:14px;padding-right:18px;width:9em;white-space:normal}
+section.block .zonetable th{background:none}
+section.block table td{padding-left:16px;font-size:15px;line-height:1.8}
+section.block thead th{background:none;width:auto;border-bottom:1.5px solid var(--cocoa)}
+section.block table th[scope],section.block table thead th{padding-left:0}
+.note{border-left:4px solid var(--blue);background:#F1EBDF;color:var(--ink);font-size:15px;line-height:1.85}
+ul li::marker{color:var(--blue-ink)}
+section.block ul{padding-left:1.2em;max-width:38em}section.block ul li{margin-bottom:6px}
+.na{display:inline-block;font-size:13px;line-height:1.5;color:#7a4e1e;background:#f4ead9;border-radius:99px;padding:1px 12px}
+.planned{display:inline-block;font-size:12px;line-height:1.5;color:var(--blue-ink);background:#EDE5D5;border:0;border-radius:99px;padding:1px 10px;margin-left:6px}
+.tag{display:inline-block;font-size:13px;line-height:1.5;border-radius:99px;padding:1px 12px}
+.tag.ok{background:#dbe8dd;color:#25502f}.tag.est{background:#EDE5D5;color:var(--blue-ink)}.tag.none{background:#ecebe8;color:var(--sub)}
+.figs dd{font-size:19px}
+.fitwrap.text{grid-template-columns:minmax(0,1fr)!important;gap:36px}.fitwrap.text th{width:11em;white-space:nowrap}.tag{white-space:nowrap}
+
+.spacetab,.fittab{max-width:640px}
+.fittab th,.spacetab th{font-size:16px}
+.fittab tbody tr:nth-child(even) td,.fittab tbody tr:nth-child(even) th{background:#f1f2f0}
+.fittab td{font-variant-numeric:tabular-nums}
+.where{display:inline-block;font-size:13px;color:var(--blue-ink);border:1px solid #CDBFA8;border-radius:99px;padding:1px 12px;white-space:nowrap}
+.yes{color:var(--blue-ink);font-weight:500}.dash{color:#aaa7a1}
+@media(max-width:600px){.fitwrap.text th{width:auto!important;white-space:normal!important}.fittab th,.spacetab th{font-size:15px}.where{white-space:normal}.fittab td{padding-left:8px}section.block th{padding-left:8px}}
+
+/* ===== v14：選單與控制項改為柔和色塊、字體更細緻 ===== */
+:root{--serif:"Cormorant Garamond","Noto Serif TC","Times New Roman",serif;--zhserif:"Noto Serif TC","Songti TC",serif;--tint:#E6EBEE;--tint2:#DCE4E9;--sand:#F0EBE3;--soft:#E8E7E2}
+body{letter-spacing:.025em;line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:.04em}
+h2:not(.en),h3,.is-product section.block>h2{font-family:var(--zhserif);font-weight:500}
+h1:not(.en){font-family:var(--zhserif);font-weight:500}
+h1.en,h2.en{font-weight:500;letter-spacing:.015em}
+.logo{font-weight:500}
+/* 按鈕：由外框改為填色 */
+button,.btn{border:0;background:var(--tint);color:var(--cocoa);border-radius:12px;transition:background .18s,color .18s;letter-spacing:.04em}
+button:hover,.btn:hover{background:var(--tint2)}
+.btn.solid,button.solid{background:var(--cocoa);color:#fff}.btn.solid:hover,button.solid:hover{background:#4a3e39}
+.btn.on-dark{background:rgba(255,255,255,.16);color:#fff;border:0;backdrop-filter:blur(3px)}.btn.solid2{background:#F5F0E7;color:#3A302C}
+button.link,.textbtn,button.wish{background:none;border-radius:6px}button.link:hover,.textbtn:hover,button.wish:hover{background:var(--soft)}
+/* 主選單 */
+nav.main a{border:0;border-radius:99px;padding:6px 14px;transition:background .18s}
+nav.main a:hover{background:var(--soft)}nav.main a[aria-current]{background:var(--tint2);color:var(--cocoa)}
+@media(min-width:1181px){body.is-home header:not(.solidbar) nav.main a:hover,body.is-home header:not(.solidbar) nav.main a[aria-current]{background:rgba(255,255,255,.2);color:#fff}}
+@media(max-width:1180px){nav.main a{border-radius:12px;padding:12px 14px;border-bottom:0}nav.main.open{gap:4px;padding:10px 0}}
+header{border-bottom:0;box-shadow:0 1px 0 rgba(58,48,44,.06)}
+/* 選項、篩選、分類：膠囊色塊 */
+.opts button{background:var(--tint);border:0;border-radius:99px}.opts button[aria-pressed=true],.pills button[aria-pressed=true]{background:var(--cocoa);color:#fff}
+.pills button{background:var(--tint)}.pills button:hover{background:var(--tint2)}.pills button[aria-pressed=true]:hover{background:#4a3e39}
+.cats{gap:8px}.cats button{background:var(--tint);border:0;border-radius:14px;padding:12px 18px}.cats button[aria-pressed=true]{background:var(--cocoa);color:#fff}
+.anchors{border:0;background:var(--sand);border-radius:16px;padding:10px 14px;gap:6px}.anchors button{background:transparent;border-radius:99px;padding:4px 14px;min-height:36px}.anchors button:hover{background:#fff}
+.filterline{border-top:0;background:var(--sand);border-radius:14px;padding:12px 16px;margin-bottom:8px}
+.colorpick button{background:transparent;border-radius:14px}.colorpick button[aria-pressed=true]{background:var(--tint2)}
+.thumbs button{border:0;border-radius:10px;background:transparent;padding:4px}.thumbs button[aria-pressed=true]{background:var(--tint2)}
+.palette button{border-radius:14px}.palette button[aria-pressed=true]{background:var(--tint2)}
+.starpick button{background:none}
+/* 找包問答 */
+.choices{display:grid;gap:10px}.choices button{border:0;border-radius:16px;background:var(--sand);padding:20px 22px}.choices button:hover{background:var(--tint)}.choices button[aria-pressed=true]{background:var(--cocoa);color:#fff}.choices button[aria-pressed=true] small{color:#d9d4cf}
+.progress i{border-radius:99px}
+/* 步驟列 */
+.stepper li{border:0;background:var(--soft);border-radius:99px;padding:6px 16px}.stepper li.done,.stepper li[aria-current]{background:var(--cocoa);color:#fff}
+.steps{gap:10px}.steps li{background:var(--sand);border:0;border-radius:16px;padding:18px 16px}.steps li::before{display:none}
+/* 表格：標題列色塊，列線變淡 */
+th,td{border-bottom-color:#e4e3de}
+thead th,thead td,section.block thead th{background:var(--tint);border-bottom:0}thead th:first-child{border-radius:12px 0 0 12px;padding-left:14px}thead th:last-child{border-radius:0 12px 12px 0}
+tbody th{color:var(--cocoa)}
+section.block{border-top:0}.is-product section.block{padding-block:40px}.is-product section.block>h2{border-top:0;padding-top:4px}
+.is-product section.block+section.block{box-shadow:0 -1px 0 #e4e3de}
+section.block h3{border-left:0;padding-left:0;display:inline-block;background:var(--tint);border-radius:99px;padding:3px 16px;font-size:15px}
+.figs{border:0;gap:8px}.figs>div{background:var(--sand);border-radius:14px;padding:14px 16px}
+/* 表單與提示 */
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{background:var(--tint);border:0;border-radius:10px;padding:8px 14px}
+input:focus,select:focus,textarea:focus{background:#fff;outline:2px solid var(--blue)}
+input[aria-invalid=true]{border:0;outline:2px solid #b54a4a}
+.note{border-left:0;border-radius:14px;padding:16px 20px}
+.freeship{border-radius:14px}
+.faq details{border:0;background:var(--sand);border-radius:14px;margin-bottom:8px;padding:2px 18px}.faq summary{padding:14px 0}
+.empty{border:0;background:var(--sand);border-radius:16px;padding:34px 24px}
+.where{border:0;background:var(--tint)}
+.tag.no{background:#f0dcd8;color:#8a2f2f}.tag.maybe{background:#efe6d2;color:#7a5a17}
+.cartrow{border-bottom-color:#e4e3de}
+.buybar{border-top:0;box-shadow:0 -6px 18px rgba(58,48,44,.08)}
+.ph{border-radius:0}
+thead th,thead td,section.block thead th{padding-left:14px!important}
+tbody th{padding-left:14px}
+section.block tbody th{padding-left:14px}
+
+/* v14 字色與底色 */
+:root{--tone:#EAE3D6}
+.tone{background:linear-gradient(135deg,#f6f1e8 0%,#EAE3D6 48%,#e0d6c3 100%);margin:0 -1px;padding-block:24px 56px}
+nav.main.open{background:linear-gradient(160deg,#f6f1e8 0%,#EAE3D6 55%,#e0d6c3 100%);width:calc(100% + 36px);margin:0 -18px;padding:6px 18px 14px;box-sizing:border-box}
+@media(max-width:1180px){body.is-home header nav.main a{color:var(--ink)}body.is-home header nav.main a[aria-current]{color:var(--cocoa)}}
+.svc a b{font-family:var(--zhserif,serif)}
+
+/* v16：全站色系統一為參考圖的霧粉灰＋#6E5B47（狀態色的綠、紅、黃保留） */
+:root{--blue:#6E5B47;--blue-ink:#6E5B47;--tint:#EFE8DC;--tint2:#E4DACA;--sand:#F4EFE6;--soft:#EAE3D6;--mauve-soft:#EFE7DA;--mauve-line:#D8CCB8}
+.tone{background:linear-gradient(135deg,#f7f3ea 0%,#ece5d6 50%,#e2d8c5 100%)}
+nav.main.open{background:linear-gradient(160deg,#f7f3ea 0%,#ece5d6 55%,#e2d8c5 100%)}
+.svc-band{background:linear-gradient(120deg,rgba(118,86,98,.93),rgba(92,66,78,.9)),url(assets/campaign/hero_cafe_wide.webp) center 40%/cover}
+.svc a:hover,.svc a:focus-visible{background:rgba(255,255,255,.14)}
+.svc span{color:rgba(255,255,255,.9)}
+.note{background:var(--sand);border-left-color:#6E5B47;color:#343434}
+.planned,.tag.est{background:var(--mauve-soft);color:#6E5B47}
+.where{border-color:var(--mauve-line);color:#6E5B47;background:#fff}
+.yes{color:#6E5B47}
+.sample .flag{background:#6E5B47}
+.meter i{background:#6E5B47}
+.palette button[aria-pressed=true]{background:#E2D8C6}
+.verdict.est,.palette b.est{background:var(--mauve-soft);color:#6E5B47}
+.palette b.est{background:none}
+.fittab tbody tr:nth-child(even) td,.fittab tbody tr:nth-child(even) th{background:#F4EFE7}
+section.block h3{border-left-color:#6E5B47}
+ul li::marker{color:#6E5B47}
+.zone button{border-color:#6E5B47}
+.cats button[aria-pressed=true],.thumbs button[aria-pressed=true]{border-bottom-color:#6E5B47}
+.colorpick button[aria-pressed=true] i{outline-color:#6E5B47}
+.choices button[aria-pressed=true],.choices button:hover{background:var(--sand)}
+
+.ph img{object-fit:contain}
+/* v19 accessory cards: neutral frame, plain text block, matches Version B reference */
+.accgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:20px}
+.accard{position:relative;display:block;border:1px solid var(--line);background:transparent;margin:0;color:var(--ink)}
+.accard .accbody{display:block;padding:14px 16px 16px}
+.accard .accname{display:block;font-size:16px;line-height:1.6;color:var(--ink)}
+.accard .accprice{display:block;margin-top:6px;font-size:15px;color:var(--ink)}
+.accard input{position:absolute;top:10px;right:10px;width:20px;height:20px;margin:0;accent-color:var(--cocoa);cursor:pointer}
+.accard .accact{display:block;padding:0 16px 16px;margin-top:-6px}
+.accard .accact .textbtn{background:var(--tint);color:var(--cocoa);text-decoration:none;border-radius:99px;padding:6px 16px}
+@media(max-width:720px){.accgrid{gap:20px 10px}.accard .accbody{padding:12px 12px 14px}.accard .accname{font-size:14px}.accard .accact{padding:0 12px 14px}}
+/* v21 product card title: plain text block, no tinted pill (matches Version B reference) */
+section.block .pcard h3,.pcard h3{display:block;background:none!important;border:0!important;border-radius:0;padding:0!important;margin:14px 0 4px;font-size:inherit;color:var(--ink)}
+.pcard h3 a.en{color:var(--cocoa)}
+.pcard h3 .price{display:block;margin-top:4px;font-size:16px;color:var(--ink)}
+
+/* v22 手機版表格：每列改為直向卡片，欄名顯示在值的上方 */
+@media(max-width:600px){
+ table:not(.cmp){display:block;width:100%}
+ table:not(.cmp) thead{display:none}
+ table:not(.cmp) tbody{display:block;width:100%}
+ table:not(.cmp) tr{display:block;border-bottom:1px solid #e4e3de;padding:12px 0}
+ table:not(.cmp) th,table:not(.cmp) td{display:block;width:auto!important;border:0!important;background:none!important;padding:3px 0!important;white-space:normal!important;text-align:left}
+ table:not(.cmp) td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+ table:not(.cmp) th{font-size:15px}
+ #cmp{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ===== v23：全站米色統一、方角、文字格式一致、圖片完整、手機全直式 ===== */
+:root{--bg:#F5F0E7;--blue:#A8957C;--blue-ink:#6E5B47;--tint:#EFE8DC;--tint2:#E4DACA;--sand:#F4EFE6;--soft:#EAE3D6;--mauve-soft:#EFE7DA;--mauve-line:#D8CCB8}
+body{background:#F5F0E7}
+.tone{background:linear-gradient(135deg,#f7f3ea 0%,#ece5d6 52%,#e2d8c5 100%)}
+nav.main.open{background:linear-gradient(160deg,#f7f3ea 0%,#ece5d6 55%,#e2d8c5 100%)}
+/* 服務選單：米棕色塊，不使用圖片底 */
+.svc-band{background:linear-gradient(120deg,#8A7660,#6E5B47)!important;color:#fff}
+.svc span{color:rgba(255,255,255,.92)}
+/* 所有框框統一為方角 */
+*{border-radius:0!important}
+.dot,.colorpick i,.zonetable td b{border-radius:50%!important}
+/* 文字格式：區塊標題與小標統一 */
+section.block h3{background:none!important;border:0!important;padding:0!important;display:block!important;font-family:var(--zhserif);font-size:18px;font-weight:500;color:var(--cocoa);margin:28px 0 10px}
+section.block h2{font-family:var(--zhserif);font-weight:500}
+/* 首頁主視覺：完整顯示原圖，文字放在下方米色區塊 */
+.hero-full{height:auto!important;min-height:0!important;background:#EFE8DC;color:var(--cocoa)}
+.hero-full>img{position:static!important;width:100%;height:auto!important;object-fit:contain!important;display:block}
+.hero-full::after{display:none}
+.hero-copy{position:static!important;padding:28px max(20px,6vw) 36px;max-width:none}
+.hero-copy h1{color:var(--cocoa)!important;text-shadow:none!important}
+.hero-copy .credit{color:var(--sub)}
+.hero-full .btn.on-dark{background:var(--cocoa);color:#fff;border:0}
+.hero-full .light{display:none}
+/* 商品照片：一律完整顯示，不裁切 */
+.ph{aspect-ratio:auto}
+.ph img{object-fit:contain!important;height:auto!important;aspect-ratio:4/3}
+/* 手機：所有表格改為直式，比較表也不左右滑動 */
+@media(max-width:600px){
+ table{display:block;width:100%}
+ table thead{display:none}
+ table tbody{display:block;width:100%}
+ table tr{display:block;border-bottom:1px solid #e4e3de;padding:12px 0}
+ table th,table td{display:block;width:auto!important;border:0!important;background:none!important;padding:3px 0!important;white-space:normal!important;text-align:left;min-width:0}
+ table td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+ table th{font-size:15px}
+ table.cmp{min-width:0!important}
+ table.cmp th:first-child{position:static!important;width:auto!important}
+ #cmp{overflow-x:visible}
+}
+@media(max-width:600px){
+ table.cmp thead{display:block}
+ table.cmp thead tr{display:block}
+ table.cmp thead th{display:none}
+ table.cmp thead td{display:flex!important;align-items:center;gap:14px;padding:10px 0!important;border-bottom:1px solid #d9d0bf!important}
+ table.cmp thead td a{display:block;width:120px;flex:none}
+ table.cmp thead td .ph{width:120px}
+ table.cmp thead td b{display:block;font-weight:500}
+}
+
+/* ===== v24：底色回到原本的中性灰白，色塊同一色系、略帶冷調；字體加強 ===== */
+:root{--bg:#F4F4F1;--mist:#E9E9E4;--tint:#E6E7E0;--tint2:#D9DAD1;--sand:#EEEEEA;--soft:#E1E2DA;--mauve-soft:#E4E5DE;--mauve-line:#CBCCC2;--blue:#8A8E85;--blue-ink:#4C4F48;--cocoa:#33352F;--sub:#6A6C66}
+body{background:#F4F4F1}
+.tone{background:linear-gradient(135deg,#f6f6f3 0%,#e9e9e4 52%,#dcdcd5 100%)}
+nav.main.open{background:linear-gradient(160deg,#f6f6f3 0%,#e9e9e4 55%,#dcdcd5 100%)}
+.svc-band{background:linear-gradient(120deg,#7D8078,#5A5D57)!important}
+.hero-full{background:#E9E9E4}
+footer{background:#33352F}
+.hero-copy .credit{color:var(--sub)}
+/* 字體：標題用細緻的襯線，內文更有呼吸感 */
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.95;letter-spacing:.03em}
+h1:not(.en),h2:not(.en),h3,section.block h2,section.block h3,.hero-copy h1,.svc b{font-family:"Noto Serif TC","Songti TC",serif;font-weight:500;letter-spacing:.06em}
+h1.en,h2.en,.logo,.price,.pcard h3 a.en{font-family:"Cormorant Garamond","Times New Roman",serif;letter-spacing:.02em}
+h2.en{font-weight:500}
+.pcard h3 a.en{font-size:24px;line-height:1.3;font-weight:500}
+.pcard h3 .price{font-family:"Cormorant Garamond",serif;font-size:19px;letter-spacing:.03em}
+section.block p,section.block li{font-size:16px;line-height:2}
+.sub,.accard .sub{letter-spacing:.06em}
+
+/* ===== v25：主視覺放大為整幅滿版，文字疊在照片上，加上半透明玻璃板與光暈 ===== */
+.hero-full{position:relative!important;height:min(100svh,940px)!important;min-height:600px!important;overflow:hidden;background:#2F302B!important;color:#fff!important}
+.hero-full>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:60% 30%!important;display:block!important}
+.hero-full::after{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,29,26,.62) 0%,rgba(28,29,26,.28) 40%,rgba(28,29,26,0) 64%),linear-gradient(0deg,rgba(28,29,26,.5),rgba(28,29,26,0) 36%);z-index:1}
+.hero-full .light{display:block!important;z-index:2;opacity:.85}
+.hero-copy{position:absolute!important;z-index:3;left:max(28px,6vw)!important;bottom:12%!important;top:auto!important;max-width:min(560px,calc(100% - 56px))!important;padding:40px 44px 40px!important;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);box-shadow:0 0 60px rgba(255,246,228,.22),inset 0 0 40px rgba(255,255,255,.08)}
+.hero-copy h1{color:#fff!important;font-size:clamp(48px,6.6vw,96px)!important;line-height:1.04!important;text-shadow:0 0 28px rgba(255,244,220,.55),0 2px 18px rgba(0,0,0,.35)!important;margin-bottom:20px!important}
+.hero-copy p{color:rgba(255,255,255,.94)!important;font-size:17px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero-copy .credit{color:rgba(255,255,255,.8)!important}
+.hero-full .btn.on-dark{background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 22px rgba(255,246,228,.25)}
+.hero-full .btn.on-dark.solid2{background:#F4F4F1!important;color:#33352F!important;border-color:#F4F4F1!important;box-shadow:0 0 30px rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:no-preference){.hero-full .light{animation:drift 14s ease-in-out infinite alternate}}
+@media(max-width:640px){
+ .hero-full{height:min(92svh,760px)!important;min-height:560px!important}
+ .hero-full>img{object-position:70% 30%!important}
+ .hero-full::after{background:linear-gradient(0deg,rgba(28,29,26,.8) 0%,rgba(28,29,26,.25) 55%,rgba(28,29,26,.1) 100%)!important}
+ .hero-copy{left:16px!important;right:16px!important;bottom:6%!important;max-width:none!important;padding:26px 22px!important}
+ .hero-copy h1{font-size:44px!important}
+}
+
+/* ===== v27：主視覺文字直接疊在照片上（無方框）；筆電相容性改為文字段落；服務協助區去除方框 ===== */
+.hero-copy{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;max-width:min(640px,calc(100% - 56px))!important}
+.hero-copy h1{text-shadow:0 0 34px rgba(255,244,220,.5),0 2px 22px rgba(0,0,0,.45)!important}
+.hero-copy p{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.hero-full .btn.on-dark{background:transparent!important;border-color:rgba(255,255,255,.75)!important}
+.hero-full .btn.on-dark.solid2{background:#F4F4F1!important}
+.lapprose{margin:4px 0 14px}
+.lapprose p{margin:0 0 14px;max-width:42em;line-height:2}
+.lapprose b{font-family:"Noto Serif TC",serif;font-weight:500;color:var(--cocoa)}
+/* 服務協助：不用方框，改為細線分隔的文字列 */
+.svc-band .svc{border:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.svc-band .svc li{border:0}
+.svc-band .svc li+li{border-left:1px solid rgba(255,255,255,.3)}
+.svc-band .svc a{background:none!important;padding:8px 26px;min-height:0;grid-template-rows:auto auto}
+.svc-band .svc a:hover{background:none!important;opacity:.85}
+.svc-band .svc b{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:500;letter-spacing:.05em}
+.svc-band .svc span{font-size:14px;line-height:1.8}
+.svc-band .svc i{font-size:18px;opacity:.8}
+@media(max-width:860px){.svc-band .svc{grid-template-columns:minmax(0,1fr)}.svc-band .svc li+li{border-left:0;border-top:1px solid rgba(255,255,255,.3)}.svc-band .svc a{padding:18px 0}}
+
+/* v28：模擬進度、退貨流程、試背示意合成 */
+.trk{margin:18px 0 10px;max-width:640px}
+.trk li{display:flex;flex-direction:column;gap:4px}
+.tryc{position:relative;max-width:520px;overflow:hidden;margin-bottom:14px;background:#E9E9E4}
+.tryc .tbase{display:block;width:100%;height:auto}
+.tryc .tbag{position:absolute;width:50%;left:25%;top:40%;height:auto;mix-blend-mode:multiply;cursor:move;touch-action:none;user-select:none}
+#tsize{max-width:320px;min-height:0;padding:0;background:transparent;border:0}
+</style>
+<a class="skip" href="#main">跳到主要內容</a>
+<header><div class="wrap bar"><a class="logo" href="#home">ON ME</a><button id="menubtn" aria-expanded="false">選單</button><nav class="main" aria-label="主選單"><a href="#home">首頁</a><a href="#shop">全部商品</a><a href="#compare">商品比較</a><a href="#find">FIND YOUR BAG</a><a href="#sale">特價</a><a href="#promotions">優惠</a><a href="#accessories">配件</a><a href="#lookbook">LOOKBOOK</a><a href="#story">品牌故事</a></nav><div class="tools"><a href="#shop" id="searchlink">搜尋</a><a href="#wishlist">收藏（<span id="wishn">0</span>）</a><a class="cartlink" href="#cart">購物車（<span id="cartn">0</span>）</a></div></div></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap"><div class="fcols"><nav class="fcol" aria-label="選購"><h2>選購</h2><a href="#shop">全部商品</a><a href="#compare">商品比較</a><a href="#find">FIND YOUR BAG</a><a href="#sale">特價</a><a href="#promotions">優惠</a><a href="#accessories">配件</a></nav><nav class="fcol" aria-label="客戶服務"><h2>客戶服務</h2><a href="#tracking">訂單進度</a><a href="#faq">常見問題</a><a href="#contact">客服</a><a href="#shipping">運送與配送</a><a href="#payment">付款方式</a><a href="#returns">退貨與退款</a><a href="#warranty">保固與售後</a><a href="#care">商品保養</a><a href="#reviews">顧客評論</a></nav><nav class="fcol" aria-label="購物功能"><h2>購物功能</h2><a href="#wishlist">收藏清單</a><a href="#cart">購物車</a><a href="#checkout">結帳</a><a href="#capacity">容量對照</a><a href="#tryon">AI 試背</a></nav><nav class="fcol" aria-label="關於 ON ME"><h2>關於 ON ME</h2><a href="#story">品牌故事</a><a href="#lookbook">LOOKBOOK</a><a href="#terms">服務條款</a><a href="#privacy">隱私權政策</a></nav></div><div class="fbase"><span class="logo">ON ME</span><span class="en">Carry what feels like you.</span></div></div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+/* ON ME — 唯一商品資料來源（價格、規格、變體、促銷、政策都改這一份） */
+window.ONME = {
+  version: 'A',
+  colors: {
+    'deep-espresso': {en:'Deep Espresso', zh:'深濃縮咖啡', hex:'#46281c'},
+    'pure-black': {en:'Pure Black', zh:'純黑', hex:'#141414'},
+    'cream': {en:'Warm Off-White / Cream', zh:'暖米白', hex:'#e8dac4'},
+    'deep-burgundy': {en:'Deep Burgundy', zh:'深酒紅', hex:'#55141b'},
+    'butter-yellow': {en:'Butter Yellow', zh:'奶油黃', hex:'#ead69a'},
+    'baby-blue': {en:'Baby Blue', zh:'嬰兒藍', hex:'#a9bccb'},
+    'pistachio-green': {en:'Pistachio Green', zh:'開心果綠', hex:'#9a9a6b'},
+    'deep-denim-blue': {en:'Deep Denim Blue', zh:'深丹寧藍', hex:'#2c415c'}
+  },
+  materials: {
+    'vegan-leather': {en:'Premium Glossy Vegan Leather', zh:'亮面純素皮革', group:'glossy'},
+    'patent': {en:'Patent Leather', zh:'漆皮', group:'glossy'},
+    'suede': {en:'Suede', zh:'麂皮', group:'suede'},
+    'cotton-canvas': {en:'Soft Natural Cotton Canvas', zh:'天然棉帆布', group:'canvas'},
+    'washed-denim': {en:'Soft Washed Denim Twill', zh:'水洗丹寧斜紋布', group:'canvas'}
+  },
+  products: [
+    {id:'daily-tote', no:'01', name:'The Daily Tote', zh:'日常托特包', price:2890, category:'tote',
+     size:'32 × 25 × 11 cm', drop:['提把垂墜','25 cm'], weight:'約 650 g', capacity:'約 8–10 L', closure:'磁釦', interior:'1 個主隔層、2 個內袋',
+     carry:['14 吋筆電', 'A4 筆記本', '水瓶', '化妝包', '錢包', '手機'], laptop:'支援 14 吋筆電', bestFor:'日常通勤、上課、工作',
+     detail:'小型霧面金屬 ON ME 銘牌', silhouette:'有結構感的肩背托特',
+     intro:'四款之中，唯一確認可以放入 14 吋筆電的包。磁釦開合，內部分為主隔層與兩個內袋，上課或上班要帶的東西可以分開放。',
+     pockets:['內袋一','內袋二'], variants:[['vegan-leather','deep-espresso'],['vegan-leather','pure-black'],['vegan-leather','cream'],['vegan-leather','deep-burgundy']],
+     main:['vegan-leather','deep-espresso']},
+    {id:'croissant', no:'02', name:'The Croissant Crescent Shoulder Bag', zh:'可頌弦月肩背包', price:2490, category:'shoulder',
+     size:'28 × 18 × 8 cm', drop:['肩帶垂墜','約 24 cm'], weight:'約 420 g', capacity:'約 3–4 L', closure:'上方拉鍊', interior:'1 個主隔層、1 個小內袋',
+     carry:['手機', '錢包', '卡夾', '鑰匙', '耳機'], laptop:'不適用（輕便款）', bestFor:'輕便外出、日常休閒',
+     detail:'小型霧面金屬 ON ME 銘牌', silhouette:'弦月弧形肩背包',
+     intro:'四款之中官方標示重量最輕的一款。上方拉鍊開合，適合只帶手機、錢包和幾樣隨身小物的日子。',
+     pockets:['小內袋'], variants:[['vegan-leather','pure-black'],['vegan-leather','deep-espresso'],['vegan-leather','deep-burgundy']],
+     main:['vegan-leather','deep-burgundy']},
+    {id:'belted-mellow', no:'03', name:'The Belted Mellow Tote', zh:'腰帶軟皺托特包', price:3290, category:'tote',
+     size:'34 × 24 × 12 cm', drop:['提把垂墜','27 cm'], weight:'約 720 g', capacity:'約 9–11 L', closure:'磁釦＋裝飾腰帶', interior:'1 個主隔層、2 個內袋',
+     carry:['手機', '筆記本', 'A4 文件', '錢包', '化妝包', '水瓶'], laptop:'見下方筆電對照', bestFor:'質感通勤、日常穿搭',
+     detail:'小型霧面金屬 ON ME 銘牌', silhouette:'橫向軟塌肩背托特，上緣抓皺、細雙肩帶',
+     intro:'橫向的柔軟包身，上緣抓出皺褶，一條細腰帶水平繞過包身中段，迷你金屬釦落在正面中央。有漆皮與麂皮兩種材質，各四色。',
+     pockets:['內袋一','內袋二'], variants:[['patent','pure-black'],['patent','deep-espresso'],['patent','butter-yellow'],['patent','baby-blue'],['suede','pure-black'],['suede','deep-espresso'],['suede','deep-burgundy'],['suede','pistachio-green']],
+     main:['suede','pistachio-green']},
+    {id:'canvas-tote', no:'04', name:'The Minimalist Vertical Canvas Tote', zh:'直式帆布托特包', price:2190, category:'tote',
+     size:'34 × 39 × 8 cm', drop:['肩帶垂墜',null], weight:'約 400 g', capacity:'約 10 L', closure:'開放式袋口', interior:'1 個柔軟分隔內袋',
+     carry:['A4 筆記本', '平板', '水瓶', '錢包', '手機'], laptop:'見下方筆電對照', bestFor:'輕便日常、休閒外出',
+     detail:'靠近下角的小型霧面金屬 ON ME 銘牌', silhouette:'直式長方形書袋型托特，自然垂墜',
+     intro:'直式書袋版型，包身、肩帶與提把結構全部是布料，沒有任何皮革。適合輕便的日常攜帶。',
+     pockets:['分隔內袋'], variants:[['cotton-canvas','pure-black'],['cotton-canvas','deep-espresso'],['washed-denim','deep-denim-blue']],
+     main:['washed-denim','deep-denim-blue']}
+  ],
+  views: [['front','正面'],['45-degree','45 度'],['side','側面'],['back','背面'],['bottom','底部'],['material-closeup','材質特寫'],['stitching-closeup','縫線特寫'],['hardware-logo-closeup','五金與 Logo 特寫'],['interior','內部隔層'],['model','模特兒背法'],['lifestyle','生活情境']],
+
+  /* ↓↓ 資料確定後在這裡填入；留空時網站顯示「即將公布」 ↓↓ */
+  // 示範評論：版面範例，非真實顧客評價；不計入任何評分統計
+  sampleReviews: [
+    {vid:'daily-tote__vegan-leather__deep-espresso', stars:5, text:'上課帶 14 吋筆電和小筆記本，兩個內袋拿來分開放手機和鑰匙。'},
+    {vid:'croissant__vegan-leather__deep-burgundy', stars:4, text:'手機、錢包、卡夾和鑰匙放在一起剛剛好，出門很輕便。'},
+    {vid:'belted-mellow__suede__pistachio-green', stars:5, text:'開心果綠的麂皮看起來很柔和，腰帶在正面中央，搭素色衣服很好看。'},
+    {vid:'belted-mellow__patent__baby-blue', stars:4, text:'亮面嬰兒藍很顯眼。重量約 720 g，是四款裡比較有分量的一款。'},
+    {vid:'canvas-tote__washed-denim__deep-denim-blue', stars:4, text:'整包都是布料，背起來很輕鬆，直式的版型看起來很好整理。'}
+  ],
+  sales: [],        // {productId, salePrice, start:'2026-12-01T00:00+08:00', end:'...'}
+  promotions: [],   // {id, name, image, itemIds:['daily-tote','acc-id'], bundlePrice, conditions, start, end, terms}
+  codes: [],        // {code, percent 或 amount, minSubtotal, start, end}
+  accessories: [
+    {id:'acc-letter-keychain', category:'charm', name:'品牌霧面金屬字母掛飾', price:290, image:'assets/accessories/acc-letter-keychain-r2.webp', options:[], pairs:[]},
+    {id:'acc-bear-charm', category:'doll', name:'手工針織泰迪小熊掛飾', price:390, image:'assets/accessories/acc-bear-charm-r2.webp', options:[], pairs:[]},
+    {id:'acc-floral-pouch', category:'pouch', name:'法式碎花抽繩隨身收納袋', price:290, image:'assets/accessories/acc-floral-pouch-r2.webp', options:[], pairs:[]},
+    {id:'acc-cherry-mirror', category:'charm', name:'櫻桃皮質小化妝鏡吊飾', price:290, image:'assets/accessories/acc-cherry-mirror-r2.webp', options:[], pairs:[]}
+  ],
+  freeShippingFrom: 3000, // 滿額免運門檻
+  shippingFee: 100 // 未達門檻的運費
+};
+
+window.ONME_IMAGES={"daily-tote|vegan-leather|deep-espresso": [{"view": "main", "src": "assets/products/daily-tote/vegan-leather/deep-espresso/daily-tote_vegan-leather_deep-espresso_main-r2.webp", "w": 1448, "h": 1086, "page": 1, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}, {"view": "front", "src": "assets/products/daily-tote/vegan-leather/deep-espresso/daily-tote_vegan-leather_deep-espresso_front-r2.webp", "w": 1448, "h": 1086, "page": 23, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "daily-tote|vegan-leather|pure-black": [{"view": "front", "src": "assets/products/daily-tote/vegan-leather/pure-black/daily-tote_vegan-leather_pure-black_front-r2.webp", "w": 1448, "h": 1086, "page": 24, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "daily-tote|vegan-leather|cream": [{"view": "front", "src": "assets/products/daily-tote/vegan-leather/cream/daily-tote_vegan-leather_cream_front-r2.webp", "w": 1448, "h": 1086, "page": 25, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "daily-tote|vegan-leather|deep-burgundy": [{"view": "front", "src": "assets/products/daily-tote/vegan-leather/deep-burgundy/daily-tote_vegan-leather_deep-burgundy_front-r2.webp", "w": 1448, "h": 1086, "page": 22, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "croissant|vegan-leather|deep-burgundy": [{"view": "main", "src": "assets/products/croissant/vegan-leather/deep-burgundy/croissant_vegan-leather_deep-burgundy_main-r2.webp", "w": 1448, "h": 1086, "page": 4, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}, {"view": "front", "src": "assets/products/croissant/vegan-leather/deep-burgundy/croissant_vegan-leather_deep-burgundy_front-r2.webp", "w": 1448, "h": 1086, "page": 10, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "croissant|vegan-leather|pure-black": [{"view": "front", "src": "assets/products/croissant/vegan-leather/pure-black/croissant_vegan-leather_pure-black_front-r2.webp", "w": 1448, "h": 1086, "page": 8, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "croissant|vegan-leather|deep-espresso": [{"view": "front", "src": "assets/products/croissant/vegan-leather/deep-espresso/croissant_vegan-leather_deep-espresso_front-r2.webp", "w": 1448, "h": 1086, "page": 7, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|patent|pure-black": [{"view": "front", "src": "assets/products/belted-mellow/patent/pure-black/belted-mellow_patent_pure-black_front-r2.webp", "w": 1448, "h": 1086, "page": 11, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|patent|deep-espresso": [{"view": "front", "src": "assets/products/belted-mellow/patent/deep-espresso/belted-mellow_patent_deep-espresso_front-r2.webp", "w": 1448, "h": 1086, "page": 12, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|patent|butter-yellow": [{"view": "front", "src": "assets/products/belted-mellow/patent/butter-yellow/belted-mellow_patent_butter-yellow_front-r2.webp", "w": 1448, "h": 1086, "page": 14, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|patent|baby-blue": [{"view": "front", "src": "assets/products/belted-mellow/patent/baby-blue/belted-mellow_patent_baby-blue_front-r2.webp", "w": 1448, "h": 1086, "page": 15, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|suede|pure-black": [{"view": "front", "src": "assets/products/belted-mellow/suede/pure-black/belted-mellow_suede_pure-black_front-r2.webp", "w": 1448, "h": 1086, "page": 16, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|suede|deep-espresso": [{"view": "45-degree", "src": "assets/products/belted-mellow/suede/deep-espresso/belted-mellow_suede_deep-espresso_45-degree-r2.webp", "w": 1448, "h": 1086, "page": 17, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "belted-mellow|suede|deep-burgundy": [{"view": "45-degree", "src": "assets/products/belted-mellow/suede/deep-burgundy/belted-mellow_suede_deep-burgundy_45-degree-r2.webp", "w": 1448, "h": 1086, "page": 18, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}, {"view": "model", "src": "assets/campaign/cafe_belted-suede-burgundy.webp", "w": 1180, "h": 885, "page": 3, "note": "原圖 2:1 裁至 4:3"}], "belted-mellow|suede|pistachio-green": [{"view": "main", "src": "assets/products/belted-mellow/suede/pistachio-green/belted-mellow_suede_pistachio-green_main-r2.webp", "w": 1448, "h": 1086, "page": 5, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "canvas-tote|washed-denim|deep-denim-blue": [{"view": "main", "src": "assets/products/canvas-tote/washed-denim/deep-denim-blue/canvas-tote_washed-denim_deep-denim-blue_main-r2.webp", "w": 1448, "h": 1086, "page": 20, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}], "canvas-tote|cotton-canvas|pure-black": [{"view": "main", "src": "assets/products/canvas-tote/cotton-canvas/pure-black/canvas-tote_cotton-canvas_pure-black_main-r2.webp", "w": 1448, "h": 1086, "page": 21, "note": "PDF 原頁完整輸出 4:3，未做細部截取"}]};
+(function(){
+const D=window.ONME, IMG=window.ONME_IMAGES;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'NT$'+Math.round(n).toLocaleString('en-US');
+const NA='—', TBC=NA, CAPSOON='—';
+const PLAN=p=>'';
+const cap_=p=>p.capacity?esc(p.capacity)+PLAN(p):CAPSOON;
+const val=v=>v==null?NA:esc(v);
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}},
+ set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---------- 商品與變體 ---------- */
+const P=id=>D.products.find(p=>p.id===id);
+const variants=D.products.flatMap(p=>p.variants.map(([m,c])=>({id:`${p.id}__${m}__${c}`,pid:p.id,m,c})));
+const V=id=>variants.find(v=>v.id===id);
+const mainV=p=>V(`${p.id}__${p.main[0]}__${p.main[1]}`);
+const ORDER=['main','front','45-degree','side','back','bottom','material-closeup','stitching-closeup','hardware-logo-closeup','interior','model','lifestyle'];
+const gallery=v=>(IMG[`${v.pid}|${v.m}|${v.c}`]||[]).slice().sort((a,b)=>ORDER.indexOf(a.view)-ORDER.indexOf(b.view));
+const viewName=k=>k==='main'?'主圖':(D.views.find(v=>v[0]===k)||[,k])[1];
+const colorName=c=>`${D.colors[c].zh} ${D.colors[c].en}`;
+const matName=m=>`${D.materials[m].zh} ${D.materials[m].en}`;
+const alt=(v,view)=>`ON ME ${P(v.pid).name}，${D.colors[v.c].zh}${D.materials[v.m].zh}，${viewName(view)}`;
+function photo(v,i=0,lazy=true){const g=gallery(v)[i];
+ return g?`<span class="ph"><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${esc(alt(v,g.view))}"${lazy?' loading="lazy"':''}></span>`
+ :`<span class="ph missing" role="img" aria-label="${esc(P(v.pid).zh+' '+D.colors[v.c].zh+' ')}"><b>${esc(D.colors[v.c].zh)}</b></span>`}
+const dot=c=>`<span class="dot" style="background:${D.colors[c].hex}" title="${esc(colorName(c))}"></span>`;
+const swatches=p=>{const cs=[...new Set(p.variants.map(v=>v[1]))];return `<span class="swatches">${cs.map(dot).join('')}</span><span class="sub">${cs.map(c=>D.colors[c].zh).join('・')}</span>`};
+const pmats=p=>[...new Set(p.variants.map(v=>v[0]))];
+
+/* ---------- 價格與優惠 ---------- */
+const active=(o,now=Date.now())=>(!o.start||now>=Date.parse(o.start))&&(!o.end||now<=Date.parse(o.end));
+function priceOf(pid){const p=P(pid)||D.accessories.find(a=>a.id===pid); const s=D.sales.find(s=>s.productId===pid&&active(s)&&s.salePrice<p.price);
+ return {orig:p.price,now:s?s.salePrice:p.price,sale:!!s,off:s?p.price-s.salePrice:0,pct:s?Math.round((p.price-s.salePrice)/p.price*100):0,end:s&&s.end}}
+function priceHTML(pid){const x=priceOf(pid);return x.sale?`<span class="price"><span class="tag">SALE</span><s class="was">${money(x.orig)}</s>${money(x.now)}</span>`:`<span class="price">${money(x.now)}</span>`}
+function totals(cart,code){
+ let orig=0,sub=0,count=0;const qty={};
+ cart.forEach(l=>{const pid=l.acc||V(l.vid).pid,x=priceOf(pid);orig+=x.orig*l.qty;sub+=x.now*l.qty;count+=l.qty;qty[pid]=(qty[pid]||0)+l.qty});
+ let bundle=0;const left={...qty};
+ D.promotions.filter(p=>active(p)&&p.itemIds&&p.bundlePrice!=null).forEach(p=>{
+  const sets=Math.min(...p.itemIds.map(i=>left[i]||0)); if(!sets)return;
+  const save=p.itemIds.reduce((s,i)=>s+priceOf(i).now,0)-p.bundlePrice;
+  if(save>0){bundle+=save*sets;p.itemIds.forEach(i=>left[i]-=sets)}});
+ let codeOff=0,codeOK=false;const c=code&&D.codes.find(c=>c.code.toUpperCase()===code.toUpperCase()&&active(c));
+ if(c&&sub-bundle>=(c.minSubtotal||0)){codeOK=true;codeOff=Math.min(sub-bundle,c.percent?Math.round((sub-bundle)*c.percent/100):c.amount||0)}
+ const ship=!count||sub-bundle-codeOff>=D.freeShippingFrom?0:D.shippingFee;
+ return {orig,saleOff:orig-sub,bundle,codeOff,codeOK,ship,total:sub-bundle-codeOff+(ship||0),count}}
+
+/* ---------- 購物車 ---------- */
+let cart=store.get('onme-a-cart',[]).filter(l=>l.qty>0&&(l.vid?V(l.vid):D.accessories.some(a=>a.id===l.acc)));
+let code=store.get('onme-a-code','');
+function saveCart(){store.set('onme-a-cart',cart);const n=cart.reduce((s,l)=>s+l.qty,0);$('#cartn').textContent=n}
+const clampQty=n=>Math.min(99,Math.max(1,parseInt(n,10)||1));
+function add(key,id,q){const l=cart.find(l=>l[key]===id);if(l)l.qty=clampQty(l.qty+q);else cart.push({[key]:id,qty:clampQty(q)});saveCart();toast('已加入購物車','#cart','查看購物車')}
+let tt;function toast(msg,href,label){const t=$('#toast');t.textContent=msg;if(href){const a=document.createElement('a');a.href=href;a.textContent=label;t.append(a)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
+
+/* ---------- 收藏與瀏覽紀錄 ---------- */
+let wish=store.get('onme-a-wish',[]).filter(id=>P(id)), seen=store.get('onme-a-seen',[]).filter(id=>P(id));
+const wishBtn=pid=>`<button class="wish" data-wish="${pid}" aria-pressed="${wish.includes(pid)}">${wish.includes(pid)?'♥ 已收藏':'♡ 收藏'}</button>`;
+
+/* ---------- 容量與收納示意 ---------- */
+const ICON={laptop:'<rect x="9" y="10" width="30" height="21" rx="1"/><path d="M4 36h40l-3-5H7z"/>',tablet:'<rect x="12" y="6" width="24" height="36" rx="3"/><path d="M22 37h4"/>',note:'<rect x="12" y="7" width="26" height="34"/><path d="M17 7v34M22 16h11M22 22h11"/>',wallet:'<rect x="7" y="13" width="34" height="23" rx="2"/><path d="M41 20H30v9h11"/>',phone:'<rect x="15" y="6" width="18" height="36" rx="3"/><path d="M21 10h6"/>',pouch:'<path d="M8 18h32l-3 20H11z"/><path d="M8 18q16-9 32 0"/>',bottle:'<path d="M20 6h8v6l3 5v25H17V17l3-5zM17 24h14"/>',keys:'<circle cx="17" cy="18" r="8"/><path d="M23 24l15 15M32 33l4-4M36 37l4-4"/>',card:'<rect x="10" y="14" width="28" height="20" rx="2"/><path d="M10 21h28M15 28h8"/>',buds:'<path d="M17 10a6 6 0 1 0 0 12v18M31 10a6 6 0 1 1 0 12v18"/>',dots:'<circle cx="16" cy="19" r="6"/><rect x="26" y="13" width="12" height="12"/><path d="M13 36h22"/>'};
+const iconKey=n=>/筆電/.test(n)?'laptop':/平板/.test(n)?'tablet':/筆記本/.test(n)?'note':/錢包/.test(n)?'wallet':/手機/.test(n)?'phone':/化妝/.test(n)?'pouch':/水瓶/.test(n)?'bottle':/鑰匙/.test(n)?'keys':/卡夾/.test(n)?'card':/耳機/.test(n)?'buds':'dots';
+const icon=n=>`<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${ICON[iconKey(n)]}</svg>`;
+function sizeFig(p){if(!p.size)return '<div class="sizefig none">—</div>';
+ const [w,h]=p.size.split('×').map(x=>parseFloat(x)),k=7,W=w*k,H=h*k,lap=p.id==='daily-tote';
+ return `<figure class="sizefig"><svg viewBox="0 0 ${W+60} ${H+50}" role="img" aria-label="${p.zh}正面尺寸示意 寬 ${w} 公分 高 ${h} 公分"><rect x="10" y="10" width="${W}" height="${H}" fill="none" stroke="currentColor" stroke-width="1.5"/>${lap?`<rect x="${10+k}" y="${10+H-21.5*k-k}" width="${30*k}" height="${21.5*k}" fill="#c9d2da"/><text x="${10+W/2}" y="${10+H-11*k}" text-anchor="middle" font-size="15" fill="#2c2522">14 吋筆電收納示意</text>`:''}<text x="${10+W/2}" y="${H+34}" text-anchor="middle" font-size="14" fill="currentColor">寬 ${w} cm</text><text transform="translate(${W+32} ${10+H/2}) rotate(90)" text-anchor="middle" font-size="14" fill="currentColor">高 ${h} cm</text></svg><figcaption class="sub">依官方寬高比例繪製的簡化示意，未表現實際包型與袋口。</figcaption></figure>`}
+const FITNOTE={'daily-tote':'內部依尺寸規劃，可放入 14 吋筆電，其餘物品依常見尺寸安排。','croissant':'以手機、錢包與小型隨身用品為主，依內部尺寸安排。','belted-mellow':'內部依尺寸安排，筆電尺寸請參考下方對照表。','canvas-tote':'內部依尺寸安排，筆電尺寸請參考下方對照表。'};
+const sizeV=p=>p.size?p.size+PLAN(p):'—', weightV=p=>p.weight?p.weight+PLAN(p):'—';
+const spaceNote=p=>`${p.pockets.length?`主隔層 ${BOX[p.id][0].join(' × ')} cm，${p.pockets.join('、')}各 ${BOX[p.id][1].join(' × ')} cm`:''}`;
+function fitBlock(p){const names=p.carry.map(itemName),{zones,left}=plan(p,names),box=BOX[p.id],where={};
+ zones.forEach((l,z)=>l.forEach(n=>where[n]=zoneName(p,z)));
+ return `<div class="fitwrap text"><div><h3>放在哪一格</h3>
+ <table class="spacetab"><thead><tr><th>隔層</th><th>內部空間（cm）</th></tr></thead><tbody>${zones.map((l,z)=>`<tr><th>${zoneName(p,z)}</th><td>${box[z].join(' × ')}</td></tr>`).join('')}</tbody></table></div>
+ <div><h3>可以放的物品</h3><table class="fittab"><thead><tr><th>物品</th><th>尺寸 cm</th><th>建議放置</th></tr></thead><tbody>${names.map(n=>`<tr><th>${n}${n==='14 吋筆電'&&p.id==='daily-tote'?' <span class="tag ok">已確認</span>':''}</th><td>${ITEMS[n].size.join(' × ')}</td><td><span class="where">${where[n]||'需替換著帶'}</span></td></tr>`).join('')}</tbody></table>
+`}
+/* 筆電尺寸對照：11／13 吋為網路公開規格，只依尺寸估算，不是品牌確認 */
+const LAPREF=[['11 吋筆電','11.6 吋機型 29.3 × 20.7 × 2.0 cm（Lenovo 11e 官方規格；各機型不同）'],['13 吋筆電','13 吋 MacBook Air 30.41 × 21.5 × 1.13 cm（Apple 官方規格；各機型不同）'],['14 吋筆電','31 × 22 × 1.6 cm']];
+function lapStatus(p,n){const box=BOX[p.id][0],[w,h,d]=ITEMS[n].size;
+ if(n==='14 吋筆電')return p.id==='daily-tote'?'<span class="tag ok">已確認可放</span>':`<span class="na">${p.laptop}</span>`;
+ const fit=(W,H)=>Math.min(W-w,H-h),fit2=(W,H)=>Math.min(W-h,H-w),slack=Math.max(fit(box[0],box[1]),fit2(box[0],box[1])),dok=box[2]>=d;
+ if(slack<0||!dok)return '<span class="tag no">依尺寸估算放不下</span>';
+ if(p.id==='daily-tote')return '<span class="tag est">可放（比已確認的 14 吋小）</span>';
+ return slack<1?'<span class="tag maybe">可放，空間較緊</span>':'<span class="tag est">可放</span>'}
+const lapNote='11、13、14 吋筆電尺寸依各品牌公開規格整理，實際機型以官方公布為準。';
+const lapTable=ps=>`<div class="lapprose">${ps.map(p=>`<p><b>${p.zh}</b>　${LAPREF.map(([n])=>`${n}：${lapStatus(p,n).replace(/<[^>]+>/g,'')}`).join('；')}。</p>`).join('')}</div><p class="sub">${lapNote}</p>`;
+const capacityBlock=p=>`<section class="block" id="space"><h2><span class="en" style="font-size:30px">Capacity &amp; What Fits</span><br><span class="sub">容量與收納說明</span></h2>
+ <dl class="figs"><div><dt>容量（Approx.）</dt><dd>${cap_(p)}</dd></div><div><dt>尺寸</dt><dd>${sizeV(p)}</dd></div><div><dt>重量</dt><dd>${weightV(p)}</dd></div><div><dt>筆電</dt><dd>${p.laptop}</dd></div></dl>
+ ${fitBlock(p)}<h3>筆電放得下嗎？</h3>${lapTable([p])}<div><p class="sub">${FITNOTE[p.id]}</p><p>適合情境：${p.bestFor}</p><p>內部隔層：${p.interior}　開合：${p.closure}</p><a class="btn" href="#capacity">四款容量對照</a></div></div></section>`;
+const CARE={patent:{t:'Patent Leather｜光澤漆皮',l:['避免長時間曝曬及高溫環境','避免與深色或容易染色的物品長時間接觸','日常可使用柔軟乾布輕拭表面','避免使用酒精、溶劑或未確認適用的清潔產品']},
+ suede:{t:'Suede｜麂皮',l:['避免碰水及潮濕環境','使用適合麂皮的軟毛刷清潔','避免使用一般皮革油或乳液','收納時保持乾燥，避免重壓造成表面變形']},
+ vegan:{t:'亮面純素皮革',l:['日常可用柔軟乾布輕拭表面','避免長時間曝曬與高溫，以免表面變色或變形','避免接觸酒精、去光水與溶劑','收納時保持乾燥，避免與尖銳物品摩擦']},
+ canvas:{t:'布料｜棉帆布與水洗丹寧',l:['避免浸泡及機洗','局部髒污可先使用柔軟布料輕輕擦拭','避免使用漂白劑及強效清潔劑','深色單寧可能有摩擦染色的情況，避免與淺色衣物長時間接觸','清潔前先確認是否有內裡或特殊加工材質']}};
+const careKey={patent:'patent',suede:'suede','washed-denim':'canvas','cotton-canvas':'canvas','vegan-leather':'vegan'};
+const careGuide=p=>{const ms=pmats(p),keys=[...new Set(ms.map(m=>careKey[m]).filter(Boolean))];
+ return keys.map(k=>`<h3>${CARE[k].t}</h3><ul>${CARE[k].l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')};
+const orderStages=()=>`<ol class="steps"><li><b>訂單成立</b>收到訂單與付款</li><li><b>備貨中</b>確認款式、材質與顏色</li><li><b>已出貨</b>交給物流</li><li><b>配送中</b>前往收件地址</li><li><b>已送達</b>完成配送</li></ol>`;
+
+/* ---------- 共用區塊 ---------- */
+function card(p,v=mainV(p),extra=''){return `<article class="pcard"><a href="#product-${p.id}" data-v="${v.id}" aria-label="${esc(p.name)}">${photo(v)}</a>
+ <h3><a href="#product-${p.id}" data-v="${v.id}" class="en" style="font-size:21px;text-decoration:none">${p.name}</a>${priceHTML(p.id)}</h3>
+ <div class="sub">${p.zh}｜${pmats(p).map(m=>D.materials[m].zh).join('／')}</div><div>${swatches(p)}</div><div class="cardcap"><span>容量 ${p.capacity||'—'}</span>${wishBtn(p.id)}</div>${extra}</article>`}
+const specShort=p=>`<table><tbody><tr><th>容量</th><td>${cap_(p)}</td></tr><tr><th>尺寸</th><td>${sizeV(p)}</td></tr><tr><th>重量</th><td>${weightV(p)}</td></tr><tr><th>開合</th><td>${p.closure}</td></tr><tr><th>筆電</th><td>${p.laptop}</td></tr></tbody></table>`;
+const quickTable=()=>`<div class="scroll"><table style="min-width:680px"><thead><tr><th>款式</th><th>價格</th><th>容量</th><th>尺寸</th><th>重量</th><th>筆電</th><th>適合情境</th></tr></thead><tbody>${D.products.map(p=>`<tr><td><a href="#product-${p.id}">${p.zh}</a></td><td>${priceHTML(p.id)}</td><td>${cap_(p)}</td><td>${sizeV(p)}</td><td>${weightV(p)}</td><td>${p.laptop}</td><td>${p.bestFor}</td></tr>`).join('')}</tbody></table></div>`;
+function saleBlock(){const list=D.products.filter(p=>priceOf(p.id).sale);
+ if(!list.length)return '<p class="empty">目前沒有特價商品</p>';
+ return `<div class="grid">${list.map(p=>{const x=priceOf(p.id);return card(p,mainV(p),`<p>原價 ${money(x.orig)}，特價 ${money(x.now)}，省 ${money(x.off)}（${x.pct}%）${x.end?`<br><span class="sub">至 ${new Date(x.end).toLocaleString('zh-TW')}</span>`:''}</p><a class="btn" href="#product-${p.id}">查看商品</a>`)}).join('')}</div>`}
+function promoBlock(){const list=D.promotions.filter(p=>active(p));
+ if(!list.length)return '<p class="empty">目前沒有進行中的優惠活動。</p>';
+ return list.map(p=>{const o=p.itemIds.reduce((s,i)=>s+priceOf(i).orig,0);return `<article><h3>${esc(p.name)}</h3>${p.image?`<span class="ph" style="max-width:560px"><img src="${esc(p.image)}" alt="${esc(p.name)}"></span>`:''}<table><tbody><tr><th>適用商品</th><td>${p.itemIds.map(i=>esc((P(i)||D.accessories.find(a=>a.id===i)).name)).join('＋')}</td></tr><tr><th>組合原價</th><td>${money(o)}</td></tr><tr><th>組合價</th><td>${money(p.bundlePrice)}（折 ${money(o-p.bundlePrice)}）</td></tr><tr><th>條件</th><td>${esc(p.conditions||'依活動公告')}</td></tr><tr><th>期間</th><td>${esc(p.start||'依活動公告')} – ${esc(p.end||'依活動公告')}</td></tr><tr><th>條款</th><td>${esc(p.terms||'依活動公告')}</td></tr></tbody></table></article>`}).join('')}
+const ACC=[['doll','Doll Charms','娃娃吊飾'],['charm','General Bag Charms','一般包包吊飾'],['pouch','Pouches','隨身收納袋']];
+function accCard(a,mode){const img=a.image?`<span class="ph"><img src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy"></span>`:'<span class="ph missing"><b>ON ME</b></span>';const cat=ACC.find(([k])=>k===a.category);const sub=cat?cat[1]:'';const body=`<span class="accbody"><span class="accname">${esc(a.name)}</span><span class="accprice">+${priceHTML(a.id)}</span></span>`;return mode==='pick'?`<label class="accard">${img}${body}<input type="checkbox" data-accpick="${esc(a.id)}" aria-label="加購 ${esc(a.name)}"></label>`:`<div class="accard">${img}${body}<span class="accact"><button class="textbtn" data-addacc="${esc(a.id)}">加入購物車</button></span></div>`}
+function accBlock(mode){const l=D.accessories.filter(a=>ACC.some(([k])=>k===a.category));return l.length?`<div class="accgrid">${l.map(a=>accCard(a,mode)).join('')}</div>`:'<p class="empty">目前沒有可選配件。</p>'}
+
+/* ---------- 評論（僅存本機） ---------- */
+const reviews=()=>store.get('onme-a-reviews',[]);
+const stars=n=>`<span class="stars" role="img" aria-label="${n} 顆星">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+function sampleList(pid){const l=D.sampleReviews.filter(r=>!pid||V(r.vid).pid===pid);
+ return `<div class="samples">${l.map(r=>{const v=V(r.vid);return `<article class="sample"><p class="flag">範例評論</p><p>${stars(r.stars)}</p><p>${esc(r.text)}</p><p class="sub">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${D.materials[v.m].zh}</p></article>`}).join('')}</div>`}
+function reviewList(pid){const l=reviews().filter(r=>!pid||V(r.vid)&&V(r.vid).pid===pid);
+ return sampleList(pid)+l.map(r=>{const v=V(r.vid);return `<article style="border-bottom:1px solid var(--line);padding:14px 0"><p class="sub">你寫的評論（保存在這台裝置）</p><p>${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}　${esc(P(v.pid).zh)}｜${D.colors[v.c].zh}｜${D.materials[v.m].zh}｜${esc(r.date)}</p><p>${esc(r.text)}</p>${r.img&&/^data:image\/jpeg/.test(r.img)?`<span class="ph" style="max-width:320px"><img src="${esc(r.img)}" alt="評論附上的照片"></span>`:''}<button class="link" data-delreview="${esc(r.id)}">刪除這則評論</button></article>`}).join('')}
+const to43=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=800;c.height=600;const k=Math.max(800/i.width,600/i.height);c.getContext('2d').drawImage(i,(800-i.width*k)/2,(600-i.height*k)/2,i.width*k,i.height*k);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=u});
+
+/* ---------- FIND YOUR BAG ---------- */
+const DT='daily-tote',CR='croissant',BM='belted-mellow',CT='canvas-tote';
+const QUIZ=[
+ {q:'HOW DO YOU MOVE THROUGH YOUR DAY?',zh:'你的一天通常怎麼過？',w:25,label:'生活型態',o:[['WORK / SCHOOL','工作／上課',[DT,CT]],['CITY / CAFE','城市散步／咖啡店',[CR,CT]],['EVERYDAY / SHOPPING','日常外出／逛街',[BM,CR,CT]],['A LITTLE OF EVERYTHING','什麼都有一點',[DT,BM]]]},
+ {q:'WHAT NEEDS TO FIT?',zh:'包裡需要裝什麼？',w:25,label:'收納需求',o:[['LAPTOP + DAILY ESSENTIALS','筆電＋日常用品',[DT]],['TABLET + BOOK','平板＋書',[CT]],['PHONE + SMALL ESSENTIALS','手機＋隨身小物',[CR]],['EVERYTHING I NEED','需要的全部帶著',[DT,BM,CT]]]},
+ {q:'WHAT SHAPE FEELS LIKE YOU?',zh:'哪種輪廓像你？',w:20,label:'包型輪廓',o:[['STRUCTURED','有型挺立',[DT]],['SOFT','柔軟',[BM]],['CURVED','弧形',[CR]],['VERTICAL','直式',[CT]]]},
+ {q:'WHAT DOES YOUR BAG FEEL LIKE?',zh:'想要什麼觸感？',w:15,label:'材質',o:[['GLOSSY','亮面',[DT,CR,BM]],['SOFT SUEDE','柔軟麂皮',[BM]],['NATURAL CANVAS','天然帆布',[CT]],['NO PREFERENCE','沒有偏好',[]]]},
+ {q:'WHICH FEELS MOST LIKE YOU?',zh:'哪一句最像你？',w:15,label:'風格',o:[['CLEAN & MINIMAL','乾淨簡約',[DT,CT]],['SOFT & RELAXED','柔軟放鬆',[BM,CR]],['QUIETLY BOLD','低調但有個性',[BM]],['EASY & EVERYDAY','輕鬆日常',[DT,CR,CT]]]}];
+function recommend(a){
+ const rows=D.products.map((p,i)=>{let s=0,hit=[],key=[];QUIZ.forEach((q,n)=>{const m=q.o[a[n]][2].includes(p.id);if(m){s+=q.w;hit.push(n)}key[n]=m?1:0});return {p,i,s,hit,key}});
+ /* 同分時依序比較：收納→生活→輪廓→材質→風格→商品編號 */
+ rows.sort((x,y)=>y.s-x.s||[1,0,2,3,4].reduce((r,n)=>r||y.key[n]-x.key[n],0)||x.i-y.i);
+ return rows.filter(r=>r.s>0).slice(0,2).map(r=>({...r,reasons:r.hit.filter(n=>!(r.p.id===CT&&n===1)),v:pickVariant(r.p,a)}))}
+function pickVariant(p,a){
+ const mat=QUIZ[3].o[a[3]][0], bold=QUIZ[4].o[a[4]][0]==='QUIETLY BOLD';
+ let list=variants.filter(v=>v.pid===p.id);
+ if(p.id===BM&&mat==='GLOSSY')list=list.filter(v=>v.m==='patent');
+ if(p.id===BM&&mat==='SOFT SUEDE')list=list.filter(v=>v.m==='suede');
+ if(p.id===BM&&bold){const want=['pistachio-green','butter-yellow','baby-blue','deep-burgundy'];return want.map(c=>list.find(v=>v.c===c)).find(Boolean)||list[0]}
+ return list.find(v=>v.id===mainV(p).id)||list[0]}
+let quiz={step:0,a:[]};
+
+/* ---------- 頁面 ---------- */
+const head=(en,zh,lead)=>`<h1 class="en">${en}</h1><p>${zh}${lead?'<br><span class="sub">'+lead+'</span>':''}</p>`;
+const FREE=()=>money(D.freeShippingFrom), FEE=()=>money(D.shippingFee);
+const SHIPCOPY='訂單確認後，預計於 3–5 個工作天內安排出貨。實際到貨時間依物流業者配送狀況為準。';
+const FEECOPY=()=>`台灣本島單筆訂單滿 ${FREE()} 即享免運優惠；未達免運門檻則酌收 ${FEE()} 運費。`;
+const AFTERCOPY='ON ME 重視每一件商品的品質與使用體驗。如收到商品後發現異常或有商品相關問題，歡迎透過客服信箱與我們聯繫，我們將依商品實際狀況及適用法規協助處理。';
+const RETURNCOPY='網路購物依法適用七日解除契約權，ON ME 依適用法規辦理。七日解除契約權是法定權利，不是七天試用期。';
+const PAYS=['信用卡','LINE Pay','Apple Pay','ATM 轉帳','貨到付款'];
+const payTable=()=>`<div class="scroll"><table style="max-width:560px"><thead><tr><th>付款方式</th><th>目前狀態</th></tr></thead><tbody>${PAYS.map(x=>`<tr><th>${x}</th><td><span class="na">尚未開放</span></td></tr>`).join('')}</tbody></table></div>`;
+const FAQ=[
+ ['商品資訊',[['ON ME 有哪些包款？','日常托特包、可頌弦月肩背包、腰帶軟皺托特包、直式帆布托特包，共四款。'],['哪一款可以放 14 吋筆電？','日常托特包（The Daily Tote）。其他款式未確認支援。'],['哪一款最輕？','已公布重量的三款中，可頌包 420 g 最輕，日常托特包 650 g，腰帶軟皺托特包 720 g。'],['各款怎麼開合？','日常托特包：磁釦。可頌包：上方拉鍊。腰帶軟皺托特包：磁釦加裝飾腰帶。帆布托特：開放式袋口。']]],
+ ['尺寸與容量',[['各款容量多少？','日常托特包約 8–10 L、可頌包約 3–4 L、腰帶軟皺托特包約 9–11 L，皆為依內部尺寸整理的數值。'],['各款尺寸是多少？','日常托特包 32 × 25 × 11 cm；可頌包 28 × 18 × 8 cm；腰帶軟皺托特包 34 × 24 × 12 cm；帆布托特 34 × 39 × 8 cm。'],['背起來的垂墜長度？','日常托特包提把 25 cm、可頌包肩帶約 24 cm、腰帶軟皺托特包提把 27 cm。']]],
+ ['材質',[['各款是什麼材質？','日常托特包與可頌包為亮面純素皮革；腰帶軟皺托特包有漆皮與麂皮；帆布托特為棉帆布或水洗丹寧斜紋布。'],['開心果綠是漆皮嗎？','不是。開心果綠只有麂皮版本。'],['帆布托特有皮革部件嗎？','沒有，包身、肩帶與提把結構都是布料。'],['麂皮是天然皮革還是人造材質？',null]]],
+ ['顏色',[['每款有幾個顏色？','日常托特包 4 色、可頌包 3 色、腰帶軟皺托特包漆皮與麂皮各 4 色、帆布托特 3 色。'],['螢幕顏色與實品一樣嗎？','不同螢幕的顯色會有差異。']]],
+ ['訂購',[['有免運嗎？',FEECOPY()],['怎麼挑適合的款式？','可以用「商品比較」看規格，或到 FIND YOUR BAG 回答五個問題。'],['收藏和購物車會保留嗎？','會保存在你目前使用的瀏覽器，換裝置不會同步。'],['現在可以下單嗎？','線上付款即將開放，目前不會收款或成立訂單。']]],
+ ['付款',[['支援哪些付款方式？','ON ME 計畫提供信用卡、LINE Pay、Apple Pay、ATM 轉帳與貨到付款，目前都尚未開放。只有完成金流串接與實際測試的方式才會開放，開放後會在「付款方式」頁更新。']]],
+ ['運送',[['運費怎麼算？',FEECOPY()],['配送要幾天？',SHIPCOPY],['配送範圍與物流？','目前配送台灣本島。物流業者與實際配送方式確認後會公布。'],['配送有哪些階段？','訂單成立、備貨中、已出貨、配送中、已送達。可在「訂單進度」頁查看說明。']]],
+ ['退貨',[['退貨期限與方式？',RETURNCOPY+' 退貨申請方式請見退貨與退款說明。']]],['換貨',[['可以換顏色嗎？',null]]],['退款',[['退款需要多久？','退款依適用法規及實際付款方式辦理。目前尚未開放線上付款，退款流程與時間待付款方式開通後公布。']]],['保固與售後',[['有保固嗎？','目前尚未訂定正式保固期限。'+AFTERCOPY]]],
+ ['商品保養',[['漆皮、麂皮與帆布怎麼保養？','各款商品頁的「保養指南」依材質整理了清潔與收納方式。']]],
+ ['訂單追蹤',[['如何查詢訂單？','到「訂單進度」頁輸入訂單編號與 Email。線上訂單開放後即可查詢。']]]];
+const faqHTML=n=>FAQ.slice(0,n).map(([c,l])=>`<h3 style="margin-top:28px">${c}</h3><div class="faq">${l.map(([q,a])=>`<details><summary>${q}</summary><p>${a||'相關資訊請洽客服。'}</p></details>`).join('')}</div>`).join('');
+const serviceBlocks=()=>`<div class="svc-band"><div class="wrap"><h2>服務與協助</h2><ul class="svc">${[['#shipping','運送與配送','免運門檻、出貨時間與配送說明'],['#returns','退貨與退款','七日解除契約權與退款方式'],['#warranty','保固與售後','瑕疵處理與售後保障'],['#contact','聯絡客服','留下你的問題，客服信箱待公布']].map(([h,b,t])=>`<li><a href="${h}"><b>${b}</b><span>${t}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ul></div></div>`;
+const materialGuide=()=>`<div class="scroll"><table style="min-width:520px"><thead><tr><th>材質</th><th>外觀</th><th>哪些款式有</th></tr></thead><tbody>${[['亮面純素皮革','帶光澤的皮革紋理','日常托特包、可頌弦月肩背包'],['漆皮','高亮面、反光明顯','腰帶軟皺托特包（4 色）'],['麂皮','霧面、細緻絨毛感','腰帶軟皺托特包（4 色，含開心果綠）'],['棉帆布／水洗丹寧','布料織紋，整包皆為布料','直式帆布托特包']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+const steps=()=>`<ol class="steps"><li><b>選款式</b>比較價格、容量與規格</li><li><b>選材質與顏色</b>照片與名稱同步切換</li><li><b>加入購物車</b>隨時調整數量</li><li><b>確認訂單</b>核對商品與金額</li></ol>`;
+const cafe=()=>{const v=V('belted-mellow__suede__deep-burgundy');return {v,src:'assets/campaign/cafe_belted-suede-burgundy.webp',alt:'模特兒在露天咖啡座肩背深酒紅麂皮腰帶軟皺托特包'}};
+const cafeImg=(lazy=true)=>`<span class="ph"><img src="${cafe().src}" width="1180" height="885" alt="${cafe().alt}"${lazy?' loading="lazy"':''}></span>`;
+
+const pages={
+home(){return `<section class="hero-full" aria-label="主視覺"><img src="assets/campaign/hero_cafe_wide.webp" width="1774" height="887" alt="${cafe().alt}"><div class="light" aria-hidden="true"></div><div class="hero-copy"><h1 class="en">Carry what<br>feels like you.</h1><p>為上課、上班和每個平常下午準備的四款包。</p><p><a class="btn on-dark solid2" href="#shop">Shop Now 選購包款</a> <a class="btn on-dark" href="#find">開始找你的包包</a></p><p class="credit">腰帶軟皺托特包｜深酒紅麂皮　<a href="#product-belted-mellow" data-v="belted-mellow__suede__deep-burgundy">${money(priceOf(BM).now)}</a></p></div></section>
+<div class="wrap"><section class="block first"><h2>四款包款</h2><div class="grid">${D.products.map(p=>card(p)).join('')}</div></section>
+<section class="block"><h2>容量與規格</h2>${quickTable()}<p style="margin-top:16px"><a class="btn" href="#compare">打開完整比較</a></p></section>
+<section class="block split"><div><h2 class="en">Find Your Bag</h2><p>今天要去哪、要帶什麼、喜歡什麼觸感？五個小問題，幫你找到像你的那一款。</p><a class="btn solid" href="#find">開始找你的包包</a></div><a href="#product-croissant">${photo(mainV(P(CR)))}</a></section>
+<section class="block split"><a href="#lookbook">${cafeImg()}</a><div><h2 class="en">Lookbook</h2><p>咖啡座上的深酒紅麂皮，配深咖啡色大衣與米白針織。</p><a class="btn" href="#lookbook">看穿搭靈感</a></div></section>
+<section class="block"><h2>材質怎麼分</h2>${materialGuide()}</section>
+<section class="block"><h2>購物流程</h2>${steps()}</section>
+<section class="block"><h2 class="en">Our Story</h2><blockquote>“A bag becomes yours when it becomes part of your day.”</blockquote><a href="#story">閱讀品牌故事</a></section>
+<section class="block"><h2>顧客評論</h2>${reviewList()}<p><a href="#reviews">撰寫評論</a></p></section>
+<section class="block"><h2>常見問題</h2>${faqHTML(2)}<p style="margin-top:16px"><a href="#faq">看全部問題</a></p></section>
+</div>${serviceBlocks()}`},
+
+shop(){const cs=[...new Set(variants.map(v=>v.c))];
+ const chip=(k,val,label,extra='')=>`<button data-f="${k}" data-val="${val}" aria-pressed="${flt[k]===val}">${extra}${label}</button>`;
+ return `<div class="wrap">${head('Shop All','全部商品')}
+ <div class="cats" role="group" aria-label="分類">${[['','全部包款','daily-tote'],['tote','托特包','belted-mellow'],['shoulder','肩背包','croissant']].map(([v,l,pid])=>`<button data-f="cat" data-val="${v}" aria-pressed="${flt.cat===v}">${photo(mainV(P(pid)),0,false)}<span>${l}<small>${D.products.filter(p=>!v||p.category===v).length} 款</small></span></button>`).join('')}</div>
+ <div class="filterline"><span>顏色</span><div class="colorpick">${chip('c','','全部')}${cs.map(c=>`<button data-f="c" data-val="${c}" aria-pressed="${flt.c===c}" aria-label="${D.colors[c].zh}"><i style="background:${D.colors[c].hex}"></i><em>${D.colors[c].zh}</em></button>`).join('')}</div></div>
+ <div class="filterline"><span>材質</span><div class="pills">${chip('m','','全部')}${Object.entries(D.materials).map(([k,m])=>chip('m',k,m.zh)).join('')}</div></div>
+ <div class="filterline"><span>排序</span><div class="pills">${chip('s','','推薦順序')}${chip('s','asc','價格低到高')}${chip('s','desc','價格高到低')}</div></div>
+ <div class="searchline"><label for="q" class="vh">搜尋</label><input id="q" type="search" placeholder="搜尋款式、顏色、想裝的東西" value="${esc(flt.q)}"></div>
+ <p class="sub" id="count" aria-live="polite"></p><div class="grid" id="list"></div></div>`},
+
+product(pid){const p=P(pid);
+ return `<div class="wrap"><p class="sub"><a href="#shop">全部商品</a>／${p.zh}</p><div class="split"><div><div id="stage"></div><div class="thumbs" id="thumbs"></div><p class="sub" id="missing"></p></div>
+ <div><h1 class="en">${p.name}</h1><p>${p.zh}</p><p style="font-size:22px">${priceHTML(pid)}</p><div id="chooser"></div>
+ <div class="field"><label for="qty">數量</label><input id="qty" type="number" min="1" max="99" value="1"></div>
+ <button class="solid" id="addbtn" style="width:100%">加入購物車</button><p>${wishBtn(pid)}<span class="sub">　滿 NT$3,000 免運</span></p>${specShort(p)}</div></div>
+ <div class="anchors">${[['intro','商品介紹'],['spec','商品規格'],['mat','材質與顏色'],['carequide','保養指南'],['space','容量與收納'],['offer','價格與優惠'],['care','配送與售後'],['rev','顧客評價'],['rel','相關商品']].map(a=>`<button data-go="${a[0]}">${a[1]}</button>`).join('')}</div>
+ <section class="block" id="intro"><h2>商品介紹</h2><p>${p.intro}</p></section>
+ ${capacityBlock(p)}
+ <section class="block" id="spec"><h2>商品規格</h2><table><tbody><tr><th>尺寸</th><td>${sizeV(p)}</td></tr><tr><th>${p.drop[0]}</th><td>${val(p.drop[1])}</td></tr><tr><th>重量</th><td>${weightV(p)}</td></tr><tr><th>容量</th><td>${val(p.capacity)}</td></tr><tr><th>開合方式</th><td>${p.closure}</td></tr><tr><th>版型</th><td>${p.silhouette}</td></tr><tr><th>設計細節</th><td>${p.detail}</td></tr></tbody></table></section>
+ <section class="block" id="mat"><h2>材質與顏色</h2><table><tbody>${pmats(p).map(m=>`<tr><th>${D.materials[m].zh}</th><td>${D.materials[m].en}<br>${p.variants.filter(v=>v[0]===m).map(v=>dot(v[1])+' '+colorName(v[1])).join('<br>')}</td></tr>`).join('')}<tr><th>保養方式</th><td>見下方<button type="button" class="textbtn" data-go="carequide">保養指南</button></td></tr><tr><th>與實品的差異</th><td>照片經過燈光與後製，實際顏色與質感可能因螢幕設定而略有不同；材質說明以上方文字為準。</td></tr></tbody></table></section>
+ <section class="block" id="carequide"><h2>保養指南<br><span class="sub">Care Guide</span></h2>${careGuide(p)}</section>
+ <section class="block" id="offer"><h2>價格與優惠</h2><table><tbody><tr><th>售價</th><td>${priceHTML(pid)}</td></tr><tr><th>目前特價</th><td>${priceOf(pid).off?'特價中，見上方價格':'目前沒有特價'}</td></tr><tr><th>運費</th><td>${FEECOPY()}</td></tr><tr><th>組合優惠與折扣碼</th><td>目前沒有進行中的活動，<a href="#promotions">查看優惠頁</a></td></tr></tbody></table></section>
+ <section class="block" id="care"><h2>配送、付款與售後</h2><table><tbody><tr><th>配送</th><td>${SHIPCOPY}<br><a href="#shipping">運送與配送</a></td></tr><tr><th>付款</th><td>信用卡、LINE Pay、Apple Pay、ATM 轉帳、貨到付款皆尚未開放。<a href="#payment">付款方式</a></td></tr><tr><th>退貨與退款</th><td>${RETURNCOPY}<br><a href="#returns">退貨與退款</a></td></tr><tr><th>瑕疵與商品問題</th><td>${AFTERCOPY}</td></tr><tr><th>保固</th><td>正式保固期限、範圍與排除條件尚未確定，確認後公布。<a href="#warranty">保固與售後</a></td></tr></tbody></table></section>
+ <section class="block" id="rev"><h2>顧客評價</h2>${reviewList(pid)}<a href="#reviews">撰寫評論</a></section>
+ <section class="block"><h2>專屬配件加購</h2><p>可複選，勾選後與包款一併加入購物車。</p>${accBlock('pick')}</section>
+ <section class="block" id="rel"><h2>相關商品</h2><div class="grid three">${D.products.filter(x=>x.id!==pid).map(x=>card(x)).join('')}</div></section>${seen.filter(i=>i!==pid).length?`<section class="block"><h2>最近看過</h2><p>${seen.filter(i=>i!==pid).map(i=>`<a href="#product-${i}">${P(i).zh}</a>`).join('　')}</p></section>`:''}<div class="buybar"><span>${p.zh}<br>${priceHTML(pid)}</span><button class="solid" data-buybar>加入購物車</button></div></div>`},
+
+compare(){return `<div class="wrap">${head('Compare','商品比較','勾選要比較的款式。列名旁有「•」代表內容不同。')}<p id="picks">${D.products.map(p=>`<label style="display:inline-block;margin-right:18px"><input type="checkbox" value="${p.id}" ${cmp.sel.includes(p.id)?'checked':''}>${p.zh}</label>`).join('')}</p><p><label><input type="checkbox" id="onlydiff" ${cmp.diff?'checked':''}>只顯示不同的項目</label></p><div class="scroll" id="cmp"></div></div>`},
+
+find(){const s=quiz.step;
+ if(s<5){const q=QUIZ[s];return `<div class="wrap">${head('Find Your Bag',s?`第 ${s+1} 題，共 5 題`:'讓我們從你的一天開始，幫你找到你的包包。',s?'':'第 1 題，共 5 題')}<div class="progress" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><h2 class="en">Q${s+1}. ${q.q}</h2><p>${q.zh}</p><div class="choices">${q.o.map((o,i)=>`<button data-ans="${i}" aria-pressed="${quiz.a[s]===i}"><span class="en">${o[0]}</span><small>${o[1]}</small><i aria-hidden="true">→</i></button>`).join('')}</div>${s?'<button class="link" data-qback>上一題</button>':''}</div>`}
+ const res=recommend(quiz.a);
+ return `<div class="wrap">${head('Your Match','依你的五個答案推薦')}<div class="grid">${res.map((r,i)=>{const p=r.p,v=r.v;return `<article><h2>${i?'也可以看看':'最符合'}</h2><a href="#product-${p.id}" data-v="${v.id}">${photo(v)}</a><h3 style="margin-top:14px"><span class="en" style="font-size:22px">${p.name}</span></h3><p>${priceHTML(p.id)}</p><table><tbody><tr><th>顏色</th><td>${colorName(v.c)}</td></tr><tr><th>材質</th><td>${matName(v.m)}</td></tr><tr><th>容量</th><td>${cap_(p)}</td></tr><tr><th>尺寸／重量</th><td>${sizeV(p)}／${weightV(p)}</td></tr><tr><th>收納示意</th><td>${p.carry.join('、')}</td></tr><tr><th>符合原因</th><td>${r.reasons.map(n=>`${QUIZ[n].label}：${QUIZ[n].o[quiz.a[n]][1]}`).join('<br>')}</td></tr></tbody></table><p><a class="btn solid" href="#product-${p.id}" data-v="${v.id}">View Product 查看商品</a></p></article>`}).join('')}</div><p><button data-qreset>再找一次</button></p></div>`},
+
+sale(){return `<div class="wrap">${head('Sale Products','特價商品')}${saleBlock()}</div>`},
+promotions(){return `<div class="wrap">${head('Promotions','優惠活動')}${promoBlock()}</div>`},
+accessories(){return `<div class="wrap">${head('Accessories','配件')}${accBlock('buy')}<h2 style="margin-top:36px">包款搭配</h2><p>配件上架後，這裡會列出適合各包款的搭配。</p></div>`},
+
+lookbook(){const stills=[...D.products.map(mainV),V('canvas-tote__cotton-canvas__pure-black')];
+ return `<div class="wrap">${head('Lookbook','穿搭靈感')}<div class="opts">${['上身穿搭','光影靜物'].map((c,i)=>`<button data-lb="${i}" aria-pressed="${lb===i}">${c}</button>`).join('')}</div>${lb===0?`<article>${cafeImg()}<p style="margin-top:12px">Café Outfit｜深咖啡大衣、米白針織、腰帶軟皺托特包（深酒紅麂皮）｜${priceHTML(BM)}</p><a class="btn" href="#product-${BM}" data-v="${cafe().v.id}">View Product 查看商品</a></article>`:`<div class="grid">${stills.map(v=>`<article><a href="#product-${v.pid}" data-v="${v.id}">${photo(v)}</a><p style="margin-top:10px">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${priceHTML(v.pid)}<br><a href="#product-${v.pid}" data-v="${v.id}">View Product</a></p></article>`).join('')}</div>`}</div>`},
+
+story(){return `<div class="tone"><div class="wrap">${head('Our Story','品牌故事')}<blockquote>“A bag becomes yours when it becomes part of your day.”</blockquote><div style="max-width:900px">${cafeImg()}</div>
+ <section lang="en"><h2 class="en" style="margin-top:32px">Story</h2><p>“We started ON ME with a simple belief: a good bag should belong in everyday life. It follows you to class, work, cafés, dates, trips, and ordinary afternoons. It carries the little things you need and gradually collects traces of your life. Eventually, it stops feeling like just another accessory. It becomes yours. That’s the kind of bag ON ME wants to make.”</p>
+ <h2 class="en">Why ON ME?</h2><p>“ON ME can mean something carried ‘on me’. But it also represents a simple feeling: ‘This feels like me.’ We believe choosing a bag shouldn’t be about chasing someone else’s style. It should feel natural, personal, and easy to live with.”</p>
+ <h2 class="en">Values</h2><table style="max-width:480px"><tbody><tr><th>01</th><td>EVERYDAY</td></tr><tr><th>02</th><td>EASY TO STYLE</td></tr><tr><th>03</th><td>MADE FOR YOU</td></tr></tbody></table>
+ <blockquote style="margin-top:32px">“Not because everyone is wearing it. Because it feels like me.”</blockquote><p>“Whatever your day looks like, take something that feels like you.”</p><p>ON ME<br>“Carry what feels like you.”</p></section></div></div>`},
+
+reviews(){return `<div class="wrap">${head('Reviews','顧客評論','你寫下的評論目前保存在這台裝置。')}${reviewList()}
+ <form id="rform" novalidate style="max-width:560px;margin-top:28px"><h2>撰寫評論</h2><div class="field"><label for="rv">商品、顏色與材質</label><select id="rv">${variants.map(v=>`<option value="${v.id}">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${D.materials[v.m].zh}</option>`).join('')}</select></div>
+ <fieldset><legend>星等</legend><div class="starpick">${[1,2,3,4,5].map(n=>`<button type="button" data-pick="rs" data-val="${n}" aria-pressed="false" aria-label="${n} 星">★</button>`).join('')}</div><input type="hidden" id="rs"></fieldset><div class="field"><label for="rt">評論文字</label><textarea id="rt" rows="4" maxlength="800"></textarea></div><div class="field"><label for="rp">照片（選填，會裁成 4:3）</label><input id="rp" type="file" accept="image/*"></div><p class="err" id="rerr" role="alert"></p><button class="solid">儲存評論</button></form></div>`},
+
+faq(){return `<div class="wrap">${head('FAQ','常見問題')}${faqHTML(99)}</div>`},
+
+contact(){return `<div class="wrap">${head('Contact Us','聯絡客服','客服信箱公布後，可直接以 Email 聯繫。目前表單暫不送出訊息。')}<table style="max-width:560px;margin-bottom:28px"><tbody><tr><th>客服信箱</th><td><span class="na">待提供</span></td></tr><tr><th>營運者名稱</th><td><span class="na">待提供</span></td></tr><tr><th>營業地址</th><td><span class="na">待提供</span></td></tr><tr><th>聯絡電話</th><td><span class="na">待提供</span></td></tr><tr><th>消費申訴方式</th><td><span class="na">待提供</span></td></tr></tbody></table>
+ <form id="cform" novalidate style="max-width:560px"><fieldset><legend>想問什麼？</legend><div class="pills">${['商品資訊','訂購與付款','運送','退換貨','其他'].map(x=>`<button type="button" data-pick="ct" data-val="${x}" aria-pressed="false">${x}</button>`).join('')}</div><input type="hidden" id="ct"></fieldset><div class="field"><label for="cn">姓名</label><input id="cn" autocomplete="name"></div><div class="field"><label for="ce">Email</label><input id="ce" type="email" autocomplete="email"></div><div class="field"><label for="cm">訊息</label><textarea id="cm" rows="5"></textarea></div><p class="err" id="cerr" role="alert"></p><button class="solid">送出</button><p id="cok" role="status"></p></form></div>`},
+
+shipping(){return `<div class="wrap">${head('Shipping & Delivery','運送與配送')}<p class="freeship">${FEECOPY()}</p><table style="margin-top:24px"><tbody><tr><th>配送地區</th><td>台灣本島</td></tr><tr><th>出貨時間</th><td>${SHIPCOPY}<br><span class="sub">3–5 個工作天是「安排出貨」的時間，不是收到商品的時間。</span></td></tr><tr><th>免運門檻</th><td>單筆訂單滿 ${FREE()}</td></tr><tr><th>運費</th><td>未達 ${FREE()}：${FEE()}；滿 ${FREE()}：免運</td></tr><tr><th>物流業者與配送方式</th><td>${TBC}</td></tr></tbody></table><h2 style="margin-top:36px">配送流程</h2>${orderStages()}<p><a class="btn" href="#tracking">查詢訂單進度</a>　<a class="btn" href="#returns">退貨與退款</a></p></div>`},
+
+payment(){return `<div class="wrap">${head('Payment Information','付款方式')}<p class="note">ON ME 計畫提供以下付款方式，但<b>目前都尚未開放</b>。只有完成金流串接與實際測試的方式才會開放；目前網站不會收款，也不會成立訂單。</p>${payTable()}<h2 style="margin-top:36px">付款流程與注意事項</h2><table style="max-width:760px"><tbody><tr><th>付款流程</th><td>金流開通後公布。</td></tr><tr><th>訂單金額</th><td>商品金額加運費。${FEECOPY()}</td></tr><tr><th>退款</th><td>依適用法規及實際付款方式辦理，見<a href="#returns">退貨與退款</a>。</td></tr></tbody></table></div>`},
+
+returns(){return `<div class="wrap">${head('Returns & Refunds','退貨與退款')}<p class="note">${RETURNCOPY}</p><table><tbody><tr><th>解除契約權</th><td>依適用法規辦理，ON ME 不會縮短法定期間。</td></tr><tr><th>合理例外</th><td>僅限法定合理例外情事，依適用法規辦理。ON ME 不會自行規定「拆封即一律不能退貨」。</td></tr><tr><th>費用</th><td>不會增加法規沒有規定的費用。</td></tr><tr><th>退款</th><td>依適用法規及實際付款方式辦理。目前尚未開放線上付款。</td></tr><tr><th>換貨</th><td>換貨方式與流程${TBC}</td></tr><tr><th>退貨申請信箱</th><td>${TBC}</td></tr><tr><th>退貨地址</th><td>${TBC}</td></tr><tr><th>申請流程</th><td>${TBC}</td></tr></tbody></table><p class="sub">本頁不排除消費者依法享有的任何權利。商品有問題請見<a href="#warranty">保固與售後</a>，或<a href="#contact">聯絡客服</a>。</p></div>${returnForm()}`},
+
+warranty(){return `<div class="wrap">${head('Warranty & After-sales','保固與售後')}<p class="note">${AFTERCOPY}</p><table><tbody><tr><th>正式保固期限</th><td><span class="na">尚未確定</span></td></tr><tr><th>保固範圍與排除條件</th><td>${TBC}</td></tr><tr><th>供應商售後能力</th><td>${TBC}</td></tr><tr><th>客服信箱</th><td>${TBC}</td></tr></tbody></table><p class="sub">ON ME 目前沒有設定任何正式保固期限；未確認的保固內容不會出現在網站上，也不會用來排除法定責任。確認後會更新本頁。</p></div>`},
+
+care(){return `<div class="wrap">${head('Product Care','商品保養')}${Object.keys(CARE).map(k=>`<h2 style="margin-top:28px">${CARE[k].t}</h2><ul>${CARE[k].l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sub">適用款式：${D.products.filter(p=>pmats(p).some(m=>careKey[m]===k)).map(p=>p.zh).join('、')}</p>`).join('')}<h2 style="margin-top:28px">共通提醒</h2><ul><li>收納前請保持乾燥。</li><li>深色丹寧可能因摩擦而移色，建議與淺色衣物分開放置。</li><li>清潔時避免使用漂白劑及強效清潔劑。</li></ul></div>`},
+
+terms(){return `<div class="wrap">${head('Terms & Conditions','服務條款')}<table><tbody><tr><th>價格</th><td>商品價格以商品頁顯示為準，金額以新台幣計。</td></tr><tr><th>運費與配送</th><td>${FEECOPY()}${SHIPCOPY}</td></tr><tr><th>付款</th><td>付款方式目前尚未開放，開放前不會收款或成立訂單。</td></tr><tr><th>退貨與退款</th><td>${RETURNCOPY}詳見<a href="#returns">退貨與退款</a>。</td></tr><tr><th>保固與售後</th><td>尚未訂定正式保固期限，詳見<a href="#warranty">保固與售後</a>。</td></tr><tr><th>消費者權利</th><td>本網站條款不排除消費者依法享有的權利。</td></tr><tr><th>營運者名稱與負責人</th><td>${TBC}</td></tr><tr><th>營業地址與聯絡方式</th><td>${TBC}</td></tr><tr><th>消費申訴方式</th><td>${TBC}</td></tr></tbody></table></div>`},
+
+privacy(){return `<div class="wrap">${head('Privacy Policy','隱私權政策','本頁說明這個網站目前實際處理資料的方式。')}<table><tbody><tr><th>購物車、收藏、折扣碼</th><td>保存在你目前使用的瀏覽器，不會傳到伺服器，換裝置不會同步。</td></tr><tr><th>評論</th><td>你寫下的評論只保存在這台裝置。</td></tr><tr><th>結帳與客服表單</th><td>目前填寫的內容不會被儲存或傳送。</td></tr><tr><th>AI 試背照片</th><td>照片只留在瀏覽器，不上傳、不儲存；離開頁面或按「刪除照片」就清除。</td></tr><tr><th>資料蒐集單位</th><td>營運者名稱與聯絡方式${TBC}</td></tr><tr><th>正式開放訂單後</th><td>會依實際蒐集的資料項目、用途與保存期間更新本頁。</td></tr></tbody></table></div>`},
+
+tracking(){return `<div class="wrap">${head('Order Tracking','訂單與運送進度')}<form id="kform" novalidate style="max-width:560px"><div class="field"><label for="kn">訂單編號</label><input id="kn"></div><div class="field"><label for="ke">下單 Email</label><input id="ke" type="email" autocomplete="email"></div><p class="err" id="kerr" role="alert"></p><button class="solid">查詢進度</button><p id="kok" role="status"></p></form><h2 style="margin-top:36px">配送階段</h2>${orderStages()}</div>`},
+
+wishlist(){return `<div class="wrap">${head('Wishlist','收藏清單')}${wish.length?`<div class="grid">${wish.map(i=>card(P(i))).join('')}</div>`:'<p class="empty">還沒有收藏。看到喜歡的包款，按「♡ 收藏」就會出現在這裡。</p><a class="btn solid" href="#shop">去看包款</a>'}</div>`},
+
+cart(){if(!cart.length)return `<div class="wrap">${head('Cart','購物車')}<p class="empty">購物車裡還沒有商品。</p><a class="btn solid" href="#shop">去看包款</a></div>`;
+ return `<div class="wrap">${head('Cart','購物車')}${stepper(0)}${shipBar()}<div class="split"><div>${cart.map((l,i)=>lineHTML(l,i,true)).join('')}</div><div><div class="field"><label for="code">折扣碼</label><input id="code" value="${esc(code)}"><button id="applycode" style="margin-top:8px">套用</button><p class="sub" id="codemsg" role="status">${code?(totals(cart,code).codeOK?'已套用':'此折扣碼無法使用'):''}</p></div>${totalsTable()}<a class="btn solid" href="#checkout" style="width:100%">前往結帳</a></div></div></div>`},
+
+checkout(){if(!cart.length)return pages.cart();
+ return `<div class="wrap">${head('Checkout','結帳')}${stepper(1)}<p class="note">線上付款即將開放。目前不會收款，也不會成立訂單；填寫的資料不會被儲存或傳送。</p><div class="split"><form id="oform" novalidate><h2>顧客資料</h2>${[['on','收件人姓名','name'],['oe','Email','email'],['op','手機號碼','tel'],['oa','收件地址','street-address']].map(([id,l,ac])=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" autocomplete="${ac}" ${id==='oe'?'type="email"':''}></div>`).join('')}<h2>付款方式</h2><p class="sub">以下付款方式目前都尚未開放。</p>${payTable()}<p class="err" id="oerr" role="alert"></p><button class="solid">確認訂單內容</button></form><div><h2>訂單商品</h2>${cart.map((l,i)=>lineHTML(l,i,false)).join('')}${totalsTable()}</div></div></div>`},
+
+confirmation(){return `<div class="wrap">${head('Order Summary','訂單內容確認')}${demo?stepper(2):''}${demo?`<p class="note"><b>訂單尚未成立。</b>線上付款開放前不會收款，也不會出貨；你填寫的資料沒有被儲存或傳送。</p>${demo.lines}${demo.totals}`:'<p class="empty">目前沒有可確認的訂單內容。</p>'}<p><a class="btn" href="#shop">回到全部商品</a></p></div>`},
+
+
+tryon(){return `<div class="wrap">${head('AI Try-On','AI 試背')}<p class="note"><b>AI 試背</b>上傳穿搭照片後，可以把包款疊在照片上預覽擺放位置。照片只留在你的瀏覽器，不上傳、不儲存；按「刪除照片」或離開本頁就清除。</p>
+ <div class="filters"><div><label for="tfile">1. 選擇穿搭照片</label><input id="tfile" type="file" accept="image/*"></div><div><label for="tv">2. 選擇包款</label><select id="tv">${variants.map(v=>`<option value="${v.id}">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${D.materials[v.m].zh}</option>`).join('')}</select></div></div>
+ <div class="grid"><div><h3>你的照片</h3><div id="tprev"></div><p><button id="tdel" disabled>刪除照片</button></p></div><div><h3>選擇的包款</h3><div id="tbag"></div></div></div><h3>3. 試背預覽</h3><p class="sub">拖曳包款可調整位置，滑桿可調整大小。這是示意合成，並非 AI 生成。</p><div id="tresult"></div></div>`},
+
+capacity(){const ps=D.products,all=Object.keys(ITEMS).filter(n=>ps.some(p=>p.carry.map(itemName).includes(n)));
+ const st=(p,n)=>{const has=p.carry.map(itemName).includes(n);if(n==='14 吋筆電')return p.id==='daily-tote'?'<span class="tag ok">已確認</span>':'<span class="dash">—</span>';return has?'<span class="yes">可放</span>':'<span class="dash">—</span>'};
+ const th=ps.map(p=>`<th>${p.zh}</th>`).join('');
+ const spec=[['價格',p=>priceHTML(p.id)],['外部尺寸',sizeV],['重量',weightV],['容量（Approx.）',cap_],['主隔層',p=>BOX[p.id][0].join(' × ')+' cm'],['內袋',p=>BOX[p.id].slice(1).map(b=>b.join(' × ')).join('；')+' cm'],['14 吋筆電',p=>p.laptop]];
+ return `<div class="wrap">${head('Capacity Guide','容量與收納對照','四款包的容量、隔層與可收納物品放在同一張表，方便比較。')}
+ <h2>規格與隔層</h2><div class="scroll"><table style="min-width:720px"><thead><tr><th></th>${th}</tr></thead><tbody>${spec.map(([l,f])=>`<tr><th>${l}</th>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <h2 style="margin-top:40px">筆電放得下嗎？</h2>${lapTable(ps)}<h2 style="margin-top:40px">可收納物品</h2><div class="scroll"><table style="min-width:720px"><thead><tr><th>物品（尺寸 cm）</th>${th}</tr></thead><tbody>${all.map(n=>`<tr><th>${n}<br><small class="sub">${ITEMS[n].size.join(' × ')}</small></th>${ps.map(p=>`<td>${st(p,n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">表中的收納內容依物品尺寸安排。</p>
+ <p class="sub">內部空間依各包款內部尺寸整理，單位為公分。</p></div>`},
+
+survey(){const Q=['你比較喜歡哪一個網站？','哪個網站讓你更容易找到想要的包包？','哪個網站讓你更清楚了解商品資訊？','哪個網站讓你更有購買意願？','哪個網站的整體購物體驗比較好？','哪個網站的品牌形象更吸引你？'];
+ return `<div class="wrap">${head('Survey','使用感受問卷','兩個版本使用相同題目。本頁沒有後端：按下按鈕後請複製結果交給研究者。')}<form id="sform" style="max-width:640px"><div class="field"><label for="sorder">你瀏覽的順序</label><select id="sorder"><option>先看 A 再看 B</option><option>先看 B 再看 A</option><option>只看過 A</option></select></div>${Q.map((q,i)=>`<fieldset style="border:0;padding:0;margin:0 0 16px"><legend>${i+1}. ${q}</legend>${['網站 A','網站 B','差不多'].map(o=>`<label style="display:inline-block;margin-right:18px"><input type="radio" name="s${i}" value="${o}">${o}</label>`).join('')}</fieldset>`).join('')}<div class="field"><label for="sfree">7. 你對這個網站還有什麼建議？（選填）</label><textarea id="sfree" rows="4"></textarea></div><p class="err" id="serr" role="alert"></p><button class="solid">產生我的回答</button><div id="sout" hidden><label for="stext">回答內容</label><textarea id="stext" rows="10" readonly></textarea><button type="button" id="scopy">複製</button></div></form></div>`}
+};
+
+let cmp={sel:D.products.map(p=>p.id),diff:false}, lb=0, demo=null, tryURL=null;
+let flt={cat:'',c:'',m:'',s:'',q:''};
+const selected={};
+/* 物品參考尺寸（寬×高×厚 cm），是一般常見大小，不是品牌實測 */
+const ITEMS={'14 吋筆電':{size:[31,22,1.6],c:'#8a9bab'},'平板':{size:[25,18,.7],c:'#b9c4ce'},'A4 筆記本':{size:[21,29.7,1.5],c:'#d8cfc0'},'A4 文件':{size:[21,29.7,.5],c:'#ece6da'},'筆記本':{size:[15,21,1.5],c:'#cbb994'},'唇彩':{size:[2,10,2],c:'#b9677a'},'化妝包':{size:[18,11,6],c:'#c9a9a0'},'水瓶':{size:[6.5,21,6.5],c:'#a9bcb0'},'錢包':{size:[11,9.5,3],c:'#8d7566'},'小化妝包':{size:[13,8,4],c:'#d6bdb4'},'手機':{size:[7.5,15,.8],c:'#55606a'},'鑰匙':{size:[9,5,2],c:'#b5a46f'},'卡夾':{size:[10.5,7.5,1],c:'#9c8a9c'},'耳機':{size:[6,5,2.5],c:'#e6e2da'},'日常小物':{size:[10,8,3],c:'#bdb8ae'},'折疊傘':{size:[6,24,6],c:'#7f8f7a'}};
+const dims=p=>p.size?p.size.match(/\d+(\.\d+)?/g).map(Number):null;
+const listed=(p,n)=>p.carry.includes(n)||(n==='日常小物'&&p.carry.includes('隨身小物'));
+const sorted=a=>[...a].sort((x,y)=>y-x);
+const within=(it,box)=>sorted(it).every((v,i)=>v<=sorted(box)[i]);
+const litres=n=>ITEMS[n].size.reduce((a,b)=>a*b)/1000;
+/* 每一格可用的內部空間 [寬, 高, 厚]（公分）。主隔層由外部尺寸扣掉包身厚度估算；內袋尺寸品牌未公布，採一般常見大小 */
+const BOX={'daily-tote':[[31,24,10.5],[16,14,2.5],[16,14,2.5]],croissant:[[23,12.5,7],[12,9,2]],'canvas-tote':[[32,37,7],[16,14,1.5]],'belted-mellow':[[32,22,11],[16,14,2.5],[16,14,2.5]]};
+const zoneName=(p,z)=>z?p.pockets[z-1]:'主隔層';
+ITEMS['11 吋筆電']={size:[29.3,20.7,2],c:'#9aa7b3'};ITEMS['13 吋筆電']={size:[30.4,21.5,1.13],c:'#8e9eae'};
+const FLAT=['11 吋筆電','13 吋筆電','14 吋筆電','平板','A4 筆記本','A4 文件','筆記本'];
+/* 物品可以怎麼擺：扁平物貼著包身立放；水瓶直放或橫躺；其他可轉向 */
+function poses(n){if(n==='水瓶')return [[6.5,21,6.5]]; /* 水瓶只直立 */
+ const [w,h,d]=sorted(ITEMS[n].size);return [[w,h,d],[h,w,d]]}  /* 其他物品正面朝外，最薄的一邊當厚度 */
+const clash=(a,b)=>a.x<b.x+b.w-.01&&b.x<a.x+a.w-.01&&a.y<b.y+b.h-.01&&b.y<a.y+a.h-.01&&a.z<b.z+b.d-.01&&b.z<a.z+a.d-.01;
+/* 立體擺放：同一格內物品不能互相穿過，也不能超出長寬厚 */
+function place(box,list){const [W,H,Dp]=box,done=[];
+ for(const n of list){let best=null;
+  const xs=[0,...done.map(o=>o.x+o.w)],ys=[0,...done.map(o=>o.y+o.h)],zs=[0,...done.map(o=>o.z+o.d)];
+  for(const z of zs)for(const y of ys)for(const x of xs)for(const [w,h,d] of poses(n)){
+   if(x+w>W+.01||y+h>H+.01||z+d>Dp+.01)continue;const r={n,x,y,z,w,h,d};
+   if(done.some(o=>clash(o,r)))continue;
+   const key=[z+d,x+w,y+h];if(!best||key.some((v,i)=>v<best.key[i]&&key.slice(0,i).every((u,j)=>u===best.key[j])))best={...r,key}}
+  if(!best)return null;done.push(best)}
+ return done}
+function pack(box,names){const vol=n=>ITEMS[n].size.reduce((a,b)=>a*b),face=n=>sorted(ITEMS[n].size).slice(0,2).reduce((a,b)=>a*b);
+ const orders=[(a,b)=>FLAT.includes(b)-FLAT.includes(a)||vol(b)-vol(a),(a,b)=>vol(b)-vol(a),(a,b)=>face(b)-face(a),(a,b)=>sorted(ITEMS[b].size)[0]-sorted(ITEMS[a].size)[0]];
+ for(const o of orders){const r=place(box,[...names].sort(o));if(r)return r}return null}
+function plan(p,names){const zones=BOX[p.id].map(()=>[]),left=[],small=['手機','鑰匙','耳機','卡夾','唇彩','折疊傘'].slice(0,5);
+ [...names].sort((x,y)=>Math.max(...ITEMS[y].size)-Math.max(...ITEMS[x].size)).forEach(n=>{const order=small.includes(n)?[...zones.keys()].slice(1).concat(0):[0];
+  const z=order.find(z=>pack(BOX[p.id][z],[...zones[z],n]));z===undefined?left.push(n):zones[z].push(n)});
+ return {zones,left}}
+const itemName=n=>n==='隨身小物'?'日常小物':n;
+function lineHTML(l,i,edit){const v=l.vid&&V(l.vid),a=l.acc&&D.accessories.find(x=>x.id===l.acc),pid=v?v.pid:a.id,x=priceOf(pid),name=v?P(pid).name:a.name;
+ return `<div class="cartrow" data-line="${i}"><div>${v?photo(v):a.image?`<span class="ph"><img src="${esc(a.image)}" alt="${esc(name)}"></span>`:'<span class="ph missing"></span>'}</div><div><b>${esc(name)}</b><br>${v?`顏色：${colorName(v.c)}<br>材質：${D.materials[v.m].zh}<br>容量：${cap_(P(pid))}<br>尺寸：${sizeV(P(pid))}<br>`:''}單價：${priceHTML(pid)}<br>${edit?`<label for="q${i}">數量</label><input id="q${i}" type="number" min="1" max="99" value="${l.qty}" data-qty="${i}"> <button class="link" data-remove="${i}">移除</button>`:`數量：${l.qty}`}</div><div class="price">${money(x.now*l.qty)}</div></div>`}
+function shipBar(){const t=totals(cart,code),net=t.total-(t.ship||0),left=D.freeShippingFrom-net,pct=Math.min(100,net/D.freeShippingFrom*100);
+ return `<div class="shipbar"><p>${left>0?`再買 ${money(left)} 就免運`:`已達 ${money(D.freeShippingFrom)} 免運門檻`}</p><div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div></div>`}
+const stepper=n=>`<ol class="stepper">${['購物車','填寫資料','確認內容'].map((x,i)=>`<li${i===n?' aria-current="step"':''} class="${i<n?'done':''}">${x}</li>`).join('')}</ol>`;
+function totalsTable(){const t=totals(cart,code);return `<table><tbody><tr><th>商品原價小計</th><td>${money(t.orig)}</td></tr><tr><th>特價折扣</th><td>−${money(t.saleOff)}</td></tr><tr><th>組合優惠</th><td>−${money(t.bundle)}</td></tr><tr><th>折扣碼</th><td>−${money(t.codeOff)}</td></tr><tr><th>運費</th><td>${t.ship==null?TBC:t.ship===0?'免運':money(t.ship)}</td></tr><tr class="total"><th>總額${t.ship==null?'（未含運費）':''}</th><td>${money(t.total)}</td></tr></tbody></table>`}
+
+/* ---------- 各頁互動 ---------- */
+function setupShop(){const f=()=>{flt.q=$('#q').value;const q=flt.q.trim().toLowerCase(),{cat,m,c,s}=flt;
+ let l=D.products.map(p=>{const match=variants.filter(v=>v.pid===p.id&&(!m||v.m===m)&&(!c||v.c===c));
+  const text=[p.name,p.zh,p.silhouette,...p.carry,...p.variants.flatMap(([m,c])=>[D.materials[m].zh,D.materials[m].en,D.colors[c].zh,D.colors[c].en])].join(' ').toLowerCase();
+  const ok=match.length&&(!cat||p.category===cat)&&(!q||text.includes(q));return ok?{p,v:(m||c)?(match.find(v=>v.id===mainV(p).id)||match[0]):mainV(p)}:null}).filter(Boolean);
+ if(s)l.sort((a,b)=>(priceOf(a.p.id).now-priceOf(b.p.id).now)*(s==='asc'?1:-1));
+ $$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',flt[b.dataset.f]===b.dataset.val));
+ $('#count').textContent=`${l.length} 款商品`;$('#list').innerHTML=l.length?l.map(x=>card(x.p,x.v,(m||c)?`<p class="sub">目前顯示：${D.colors[x.v.c].zh}${D.materials[x.v.m].zh}</p>`:'')).join(''):'<p class="empty">沒有符合條件的商品，換個顏色或材質看看。<button class="textbtn" data-clear>清除條件</button></p>'};
+ $('#q').addEventListener('input',f);$('#main').onclick=e=>{if(e.target.closest('[data-clear]')){Object.assign(flt,{cat:'',c:'',m:'',s:'',q:''});$('#q').value='';f();return}const b=e.target.closest('[data-f]');if(b){flt[b.dataset.f]=b.dataset.val;f()}};f()}
+function setupProduct(pid){const p=P(pid);seen=[pid,...seen.filter(i=>i!==pid)].slice(0,4);store.set('onme-a-seen',seen);let v=selected[pid]&&V(selected[pid])||mainV(p),img=0;
+ const draw=()=>{selected[pid]=v.id;const g=gallery(v);$('#stage').innerHTML=photo(v,img,false);
+  $('#thumbs').innerHTML=g.length>1?g.map((x,i)=>`<button data-img="${i}" aria-pressed="${i===img}" aria-label="${viewName(x.view)}"><span class="ph"><img src="${x.src}" alt=""></span>${viewName(x.view)}</button>`).join(''):'';
+  $('#missing').textContent=`目前顯示：${D.colors[v.c].zh}${D.materials[v.m].zh}`;
+  $('#chooser').innerHTML=`<div>材質：<b>${matName(v.m)}</b></div><div class="opts">${pmats(p).map(m=>`<button data-mat="${m}" aria-pressed="${m===v.m}">${D.materials[m].zh}</button>`).join('')}</div><div>顏色：<b>${colorName(v.c)}</b></div><div class="opts">${p.variants.filter(x=>x[0]===v.m).map(x=>`<button data-col="${x[1]}" aria-pressed="${x[1]===v.c}">${dot(x[1])}${D.colors[x[1]].zh}</button>`).join('')}</div>`};
+ $('#main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.img){img=+d.img;draw()}
+  else if(d.mat){const l=variants.filter(x=>x.pid===pid&&x.m===d.mat);v=l.find(x=>x.c===v.c)||l.find(x=>x.id===mainV(p).id)||l[0];img=0;draw();$(`[data-mat="${d.mat}"]`).focus()}
+  else if(d.col){v=V(`${pid}__${v.m}__${d.col}`);img=0;draw();$(`[data-col="${d.col}"]`).focus()}
+  else if(d.go){document.getElementById(d.go).scrollIntoView();}
+  else if(b.id==='addbtn'||d.buybar!==undefined){const q=clampQty($('#qty').value);$('#qty').value=q;add('vid',v.id,q);$$('input[data-accpick]:checked').forEach(c=>{add('acc',c.dataset.accpick,1);c.checked=false})}};
+ draw()}
+function setupCompare(){const draw=()=>{const l=D.products.filter(p=>cmp.sel.includes(p.id));
+ if(l.length<2){$('#cmp').innerHTML='<p class="empty">請至少勾選兩款。</p>';return}
+ const rows=[['價格',p=>priceHTML(p.id)],['Capacity 容量',cap_],['Dimensions 尺寸',p=>sizeV(p)],['Weight 重量',p=>weightV(p)],['Laptop 筆電',p=>p.laptop],['What Fits 收納示意',p=>p.carry.join('、')],['Best For 適合情境',p=>p.bestFor],['材質',p=>pmats(p).map(m=>D.materials[m].zh).join('、')],['提把／肩帶垂墜',p=>val(p.drop[1])],['開合方式',p=>p.closure],['內部隔層',p=>p.interior],['顏色',p=>pmats(p).map(m=>(pmats(p).length>1?D.materials[m].zh+'：':'')+p.variants.filter(v=>v[0]===m).map(v=>D.colors[v[1]].zh).join('、')).join('<br>')]];
+ $('#cmp').innerHTML=`<table class="cmp" style="--n:${l.length}"><thead><tr><th>款式</th>${l.map(p=>`<td><a href="#product-${p.id}">${photo(mainV(p))}</a><b>${p.zh}</b><br><span class="sub">${p.name}</span></td>`).join('')}</tr></thead><tbody>${rows.map(([n,f])=>{const c=l.map(f),diff=new Set(c).size>1;return cmp.diff&&!diff?'':`<tr class="${diff?'diff':''}"><th>${n}</th>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;$('#cmp').querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.label=(c.closest('table').querySelectorAll('thead td b')[i-1]||{}).textContent||''}))};
+ $('#main').onchange=e=>{if(e.target.id==='onlydiff')cmp.diff=e.target.checked;else cmp.sel=$$('#picks input:checked').map(i=>i.value);draw()};draw()}
+function clearTry(){if(tryURL){URL.revokeObjectURL(tryURL);tryURL=null}}
+function setupTry(){const bag=()=>$('#tbag').innerHTML=photo(V($('#tv').value));const prev=()=>{$('#tprev').innerHTML=tryURL?`<span class="ph"><img src="${tryURL}" alt="你選擇的穿搭照片預覽"></span>`:'<span class="ph missing">尚未選擇照片</span>';$('#tdel').disabled=!tryURL};
+ const comp=()=>{const r=$('#tresult');if(!tryURL){r.innerHTML='<p class="empty">請先上傳穿搭照片。</p>';return}const v=V($('#tv').value),g=gallery(v)[0];if(!g){r.innerHTML='<p class="empty">這個顏色的照片整理中，請選擇其他顏色。</p>';return}r.innerHTML=`<div class="tryc" id="trycanvas"><img class="tbase" src="${tryURL}" alt="你的穿搭照片"><img class="tbag" id="tbagimg" src="${g.src}" alt="${esc(alt(v,g.view))}" draggable="false"></div><label for="tsize">包款大小</label><input id="tsize" type="range" min="20" max="90" value="50">`;const bi=$('#tbagimg'),cv=$('#trycanvas');let dr=null;bi.style.left='25%';bi.style.top='40%';bi.style.width='50%';$('#tsize').oninput=e=>{bi.style.width=e.target.value+'%'};bi.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,l:parseFloat(bi.style.left),t:parseFloat(bi.style.top),w:cv.getBoundingClientRect().width,h:cv.getBoundingClientRect().height};bi.setPointerCapture(e.pointerId)};bi.onpointermove=e=>{if(!dr)return;bi.style.left=Math.max(-20,Math.min(100,dr.l+(e.clientX-dr.x)/dr.w*100))+'%';bi.style.top=Math.max(-20,Math.min(100,dr.t+(e.clientY-dr.y)/dr.h*100))+'%'};bi.onpointerup=bi.onpointercancel=()=>{dr=null}};
+ $('#tv').onchange=()=>{bag();comp()};$('#tfile').onchange=e=>{const f=e.target.files[0];clearTry();if(f&&f.type.startsWith('image/'))tryURL=URL.createObjectURL(f);prev();comp()};$('#tdel').onclick=()=>{clearTry();$('#tfile').value='';prev();comp()};bag();prev();comp()}
+
+const emailOK=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+function check(fields){const bad=[];fields.forEach(([id,label,test])=>{const el=$('#'+id),ok=test?test(el.value.trim()):!!el.value.trim();el.setAttribute('aria-invalid',!ok);if(!ok)bad.push([el,label])});if(bad.length)(bad[0][0].type==='hidden'?$(`[data-pick="${bad[0][0].id}"]`):bad[0][0]).focus();return bad.length?'請確認：'+bad.map(b=>b[1]).join('、'):''}
+document.addEventListener('submit',async e=>{e.preventDefault();const id=e.target.id;
+ if(id==='cform'){const m=check([['ct','詢問類別'],['cn','姓名'],['ce','Email 格式',emailOK],['cm','訊息']]);$('#cerr').textContent=m;$('#cok').textContent=m?'':'線上客服即將開放，這則訊息尚未送出。'}
+ if(id==='kform'){const m=check([['kn','訂單編號'],['ke','Email 格式',emailOK]]);$('#kerr').textContent=m;$('#kok').innerHTML=m?'':trackSim($('#kn').value.trim())}
+ if(id==='rsform'){const m=check([['rn','訂單編號'],['rp','退貨商品'],['rr','退貨原因']]);$('#rserr').textContent=m;if(m)return;$('#rsout').innerHTML=returnSim($('#rn').value.trim())}
+ if(id==='oform'){const m=check([['on','姓名'],['oe','Email 格式',emailOK],['op','手機號碼（09 開頭共 10 碼）',s=>/^09\d{8}$/.test(s.replace(/[-\s]/g,''))],['oa','收件地址']]);$('#oerr').textContent=m;if(!m){demo={lines:cart.map((l,i)=>lineHTML(l,i,false)).join(''),totals:totalsTable()};location.hash='confirmation'}}
+ if(id==='rform'){const m=check([['rs','星等'],['rt','評論文字']]);$('#rerr').textContent=m;if(m)return;let img='';const f=$('#rp').files[0];if(f){try{img=await to43(f)}catch(_){$('#rerr').textContent='這張照片無法讀取，請換一張。';return}}
+  const l=reviews();l.unshift({id:String(Date.now()),vid:$('#rv').value,stars:+$('#rs').value,text:$('#rt').value.trim(),img,date:new Date().toLocaleDateString('zh-TW')});const ok=store.set('onme-a-reviews',l);render(false);if(!ok)toast('瀏覽器無法儲存，重新整理後會消失')}
+ if(id==='sform'){const a=[0,1,2,3,4,5].map(i=>{const c=$(`input[name=s${i}]:checked`);return c&&c.value});if(a.some(x=>!x)){$('#serr').textContent='請回答第 1 至 6 題。';return}$('#serr').textContent='';$('#stext').value=[`網站版本：A`,`填答時間：${new Date().toLocaleString('zh-TW')}`,`瀏覽順序：${$('#sorder').value}`,...a.map((x,i)=>`Q${i+1}：${x}`),`Q7：${$('#sfree').value.trim()||'（未填）'}`].join('\n');$('#sout').hidden=false}});
+
+document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;const d=t.dataset;
+ if(d.v)selected[V(d.v).pid]=d.v;
+ if(d.addacc)add('acc',d.addacc,1);
+ if(d.pick){$('#'+d.pick).value=d.val;$$(`[data-pick="${d.pick}"]`).forEach(b=>{b.setAttribute('aria-pressed',b.dataset.val===d.val);if(d.pick==='rs')b.classList.toggle('lit',+b.dataset.val<=+d.val)})}
+ if(d.wish){wish=wish.includes(d.wish)?wish.filter(i=>i!==d.wish):[...wish,d.wish];store.set('onme-a-wish',wish);$('#wishn').textContent=wish.length;$$(`[data-wish="${d.wish}"]`).forEach(b=>{const on=wish.includes(d.wish);b.setAttribute('aria-pressed',on);b.textContent=on?'♥ 已收藏':'♡ 收藏'});if((location.hash||'')==='#wishlist')render(false)}
+ if(t.id==='searchlink'){setTimeout(()=>{const q=$('#q');if(q)q.focus()},60)}
+ if(d.remove!==undefined){cart.splice(+d.remove,1);saveCart();render(false)}
+ if(d.ans!==undefined){quiz.a[quiz.step]=+d.ans;quiz.step++;render(false)}
+ if(d.qback!==undefined){quiz.step--;render(false)}
+ if(d.qreset!==undefined){quiz={step:0,a:[]};render(false)}
+ if(d.lb){lb=+d.lb;render(false)}
+ if(d.delreview){store.set('onme-a-reviews',reviews().filter(r=>r.id!==d.delreview));render(false)}
+ if(t.id==='applycode'){code=$('#code').value.trim();store.set('onme-a-code',code);render(false)}
+ if(t.id==='scopy'){const s=$('#stext');const fb=()=>{s.select();toast('已選取內容，請手動複製')};navigator.clipboard?navigator.clipboard.writeText(s.value).then(()=>toast('已複製'),fb):fb()}
+ if(t.id==='menubtn'){const n=$('nav.main'),o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}
+ if(t.classList.contains('skip')){e.preventDefault();$('#main').focus()}});
+document.addEventListener('change',e=>{if(e.target.dataset.qty!==undefined){cart[+e.target.dataset.qty].qty=clampQty(e.target.value);saveCart();setTimeout(()=>render(false))}});
+
+const DEMO_NOTE='<p class="sub">示範畫面：此為模擬的進度與編號，並非實際訂單。</p>';
+const TRACK_STEPS=['訂單已成立','備貨中','已出貨','配送中','已送達'];
+function trackSim(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%997;const idx=h%5,now=Date.now();
+ const off=[-3,-2,-1,0,0];
+ const items=TRACK_STEPS.map((t,i)=>{const d=new Date(now+(i-idx)*86400000*0.9);const when=i<=idx?d.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'}):'';return `<li class="${i<idx?'done':''}"${i===idx?' aria-current="step"':''}><b>${t}</b>${when?`<span class="sub">${when}</span>`:''}</li>`}).join('');
+ return `<p>訂單編號 <b>${esc(n)}</b></p><ol class="stepper trk">${items}</ol>${DEMO_NOTE}`}
+function returnSim(n){const code='RT'+String(Math.abs([...n].reduce((a,c)=>a*33+c.charCodeAt(0),7))%900000+100000);const steps=['申請已受理','寄回中','倉庫檢驗','退款處理'];
+ return `<p>退貨申請編號 <b>${code}</b></p><ol class="stepper trk">${steps.map((t,i)=>`<li${i===0?' class="done"':''}${i===1?' aria-current="step"':''}><b>${t}</b></li>`).join('')}</ol><p>寄回方式：超商或郵局寄回，寄件單與包裝說明會寄至你的信箱。檢驗通過後，款項會退回原付款方式。</p>${DEMO_NOTE}`}
+function returnForm(){return `<h2 style="margin-top:44px">線上申請退貨</h2><p>填寫以下資料，會產生退貨申請編號與處理進度。</p><form id="rsform" novalidate style="max-width:560px"><div class="field"><label for="rn">訂單編號</label><input id="rn"></div><div class="field"><label for="rp">退貨商品</label><select id="rp"><option value="">請選擇</option>${D.products.map(p=>`<option>${p.zh}</option>`).join('')}</select></div><div class="field"><label for="rr">退貨原因</label><select id="rr"><option value="">請選擇</option><option>尺寸或款式不合適</option><option>與想像不同</option><option>商品有瑕疵</option><option>其他原因</option></select></div><p class="err" id="rserr" role="alert"></p><button class="solid">送出申請</button></form><div id="rsout" role="status"></div>`}
+
+function render(top=true){
+ let h=location.hash.slice(1)||'home';let pid=null,name=h;
+ if(h.startsWith('product-')){pid=h.slice(8);name='product'}
+ if(!pages[name]||(name==='product'&&!P(pid)))name='home';
+ if(name!=='tryon')clearTry();
+ document.body.classList.toggle('is-home',name==='home');document.body.classList.toggle('is-product',name==='product');
+ const m=$('#main'),y=scrollY,focusKey=document.activeElement&&['lb','ans'].find(k=>document.activeElement.dataset&&document.activeElement.dataset[k]!==undefined),focusVal=focusKey&&document.activeElement.dataset[focusKey];
+ m.onclick=m.onchange=null;m.innerHTML=pages[name](pid);m.querySelectorAll('table').forEach(t=>{const h=t.classList.contains('cmp')?[...t.querySelectorAll('thead td')].map(x=>(x.querySelector('b')||x).textContent.trim()):[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(h[i]&&c.tagName==='TD')c.dataset.label=h[i]}))});
+ if(name==='shop')setupShop();if(name==='product')setupProduct(pid);if(name==='compare')setupCompare();if(name==='tryon')setupTry();
+ $$('nav.main a').forEach(a=>a.getAttribute('href')==='#'+name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(top){$('nav.main').classList.remove('open');$('#menubtn').setAttribute('aria-expanded','false');$('#toast').hidden=true;scrollTo({top:0,behavior:'instant'})}else{scrollTo({top:y,behavior:'instant'});if(focusKey){const el=m.querySelector(`[data-${focusKey}="${focusVal}"]`);if(el)el.focus({preventScroll:true})}}
+}
+addEventListener('hashchange',()=>render());
+addEventListener('scroll',()=>$('header').classList.toggle('solidbar',scrollY>40),{passive:true});
+saveCart();$('#wishn').textContent=wish.length;render();
+window.ONME_API={variants,totals,priceOf,recommend,gallery,mainV,render};
+window.ONME_FIT={plan,pack,clash,BOX,itemName};
+})();
+</script>
+
+</body></html>
