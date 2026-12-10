@@ -499,11 +499,137 @@ section.block p,section.block li{font-size:16px;line-height:2}
 .tryc .tbase{display:block;width:100%;height:auto}
 .tryc .tbag{position:absolute;width:50%;left:25%;top:40%;height:auto;mix-blend-mode:multiply;cursor:move;touch-action:none;user-select:none}
 #tsize{max-width:320px;min-height:0;padding:0;background:transparent;border:0}
+
+/* ===== v29：商品卡片格式、跑馬燈、柔和色塊 ===== */
+.ticker{background:#E6E7E0;color:#4C4F48;overflow:hidden;white-space:nowrap;border-bottom:1px solid #D9DAD1;font-size:13px;letter-spacing:.06em}
+.ticker .tk{display:inline-flex;animation:tick 28s linear infinite;padding:8px 0}
+.ticker .tk span{padding-right:56px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .tk{animation:none}}
+.pcard .cbody{padding:18px 4px 6px}
+.pcard .ztitle{margin:0;font-family:"Noto Serif TC","Songti TC",serif;font-weight:500;font-size:26px;line-height:1.35;letter-spacing:.06em}
+.pcard .ztitle a{color:var(--cocoa);text-decoration:none}
+.pcard .zen{margin:2px 0 14px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;letter-spacing:.02em;color:#6A6C66}
+.pcard .crow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:8px}
+.pcard .cprice{font-family:"Cormorant Garamond",serif;font-size:24px;white-space:nowrap;color:var(--cocoa)}
+.pcard .cprice .was{font-size:15px}
+.pcard .cmat{margin:0 0 10px}
+.dot{opacity:.8;box-shadow:inset 0 0 0 1px rgba(51,53,47,.14),0 0 0 2px #F4F4F1}
+.colorpick button[aria-pressed=true] i{outline:1.5px solid #8A8E85;outline-offset:3px}
+.colorpick button[aria-pressed=true]{background:#E4E6DE}
+.opts button[aria-pressed=true]{background:#D6D9CF;color:var(--cocoa)}
+.pills button[aria-pressed=true]{background:#D6D9CF;color:var(--cocoa)}
+.pills button[aria-pressed=true]:hover{background:#C9CDC1}
+
+/* ===== v31：平板與手機寬度（860px 以下）表格全部改為直式；分類選取色改為柔和色塊 ===== */
+@media(max-width:860px){
+ table{display:block;width:100%}
+ table thead{display:none}
+ table tbody{display:block;width:100%}
+ table tr{display:block;border-bottom:1px solid #e4e3de;padding:12px 0}
+ table th,table td{display:block;width:auto!important;border:0!important;background:none!important;padding:3px 0!important;white-space:normal!important;text-align:left;min-width:0}
+ table td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+ table th{font-size:15px}
+ table.cmp{min-width:0!important}
+ table.cmp th:first-child{position:static!important;width:auto!important}
+ #cmp{overflow-x:visible}
+ table.cmp thead{display:block}
+ table.cmp thead tr{display:block}
+ table.cmp thead th{display:none}
+ table.cmp thead td{display:flex!important;align-items:center;gap:14px;padding:10px 0!important;border-bottom:1px solid #d9d0bf!important}
+ table.cmp thead td a{display:block;width:120px;flex:none}
+ table.cmp thead td .ph{width:120px}
+ table.cmp thead td b{display:block;font-weight:500}
+}
+.cats button[aria-pressed=true]{background:#D6D9CF;color:var(--cocoa)}
+.cats button[aria-pressed=true] small{color:var(--sub)}
+.anchors button[aria-pressed=true]{background:#D6D9CF}
+
+/* ===== v32：商品比較（手機與平板）每一項規格為一個區塊，各款商品左右並排 ===== */
+@media(max-width:860px){
+ table.cmp tbody{display:block}
+ table.cmp tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:16px 16px 18px;margin:0 0 12px;background:var(--sand)}
+ table.cmp tbody th{grid-column:1/-1;font-family:"Noto Serif TC","Songti TC",serif;font-size:17px;font-weight:500;color:var(--cocoa);padding:0 0 8px!important;border-bottom:1px solid #d6d0c4!important;margin-bottom:2px}
+ table.cmp tbody td{padding:0!important;font-size:15px;line-height:1.7}
+ table.cmp tbody td[data-label]::before{font-size:12px;letter-spacing:.04em}
+}
+
+/* ===== v33：容量對照卡片、最大與最輕便標示、比較表頭標示 ===== */
+.rk{display:inline-block;font-size:12px;letter-spacing:.04em;background:#D6D9CF;color:var(--cocoa);padding:3px 10px;margin:4px 6px 4px 0}
+.capcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:1000px){.capcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.capcard{background:var(--sand);display:flex;flex-direction:column}
+.capcard .ph{display:block}
+.capbody{padding:14px 14px 16px}
+.capn{font-family:"Noto Serif TC",serif;font-weight:500;font-size:20px;margin:0 0 2px;letter-spacing:.04em}
+.capen{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;margin:0 0 10px}
+.capbody .swatches{margin:4px 0 6px}
+.rkrow{min-height:4px}
+.capspec{margin:10px 0 0}
+.capspec div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:7px 0;border-top:1px solid #d9d9d1}
+.capspec dt{color:var(--sub);font-size:12px;letter-spacing:.04em}
+.capspec dd{margin:0;font-size:14px;line-height:1.6}
+@media(max-width:420px){.capspec div{grid-template-columns:40px minmax(0,1fr)}.capbody{padding:12px 10px 14px}}
+
+/* ===== v34：容量卡片加大照片、圓形色塊、材質與描述；移除 AI 試背連結 ===== */
+@media(max-width:599px){.capcards{grid-template-columns:minmax(0,1fr);gap:22px}}
+.capdesc{font-size:14px;line-height:1.8;margin:0 0 10px;color:var(--ink)}
+.cdots{display:flex;flex-wrap:wrap;gap:10px 14px;margin:8px 0 12px}
+.cdot{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;min-width:52px}
+.cdot i{width:30px;height:30px;display:block;box-shadow:inset 0 0 0 1px rgba(51,53,47,.16);border-radius:50%!important}
+.cdot em{font-style:normal;color:var(--sub);white-space:nowrap}
+@media(max-width:599px){.capcard .capn{font-size:24px}.capbody{padding:16px 16px 18px}}
+
+/* ===== v35：商品比較加大照片、圓形色塊、描述與大小定位；移除多餘符號 ===== */
+tr.diff th::after{content:none!important}
+@media(max-width:860px){
+ table.cmp thead tr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-bottom:14px}
+ table.cmp thead td{display:block!important;padding:0!important;border:0!important}
+ table.cmp thead td a{display:block;width:100%}
+ table.cmp thead td .ph{width:100%}
+ table.cmp thead td b{display:block;font-family:"Noto Serif TC",serif;font-weight:500;font-size:17px;margin-top:8px}
+ table.cmp thead td .sub{font-size:12px}
+}
+table.cmp .cdots{margin:0}
+
+/* ===== v36：商品比較的容量／重量／尺寸各列加上最大最小、輕便厚重備註 ===== */
+.rk.mini{font-size:11px;padding:2px 8px;margin:6px 6px 0 0;vertical-align:middle}
+table.cmp td .rk.mini{display:inline-block}
+
+/* ===== v37：首頁容量預覽改視覺卡片連到完整比較；材質改圓形商品照片卡；比較頁加肩帶寬度與可放筆電標籤 ===== */
+/* 首頁容量與規格：不放照片，改用文字＋數值的視覺卡片 */
+.qcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:1000px){.qcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qcard{display:block;background:var(--sand);padding:22px 20px 24px;text-decoration:none;color:inherit;transition:background .15s}
+.qcard:hover{background:var(--soft)}
+.qcard .qcap{display:block;font-family:"Cormorant Garamond","Times New Roman",serif;font-size:30px;color:var(--blue-ink);letter-spacing:.02em}
+.qcard .capn{margin:6px 0 0}
+.qcard .qstats{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 0 2px}
+.qcard .qsw{margin:10px 0 2px}
+.qcard .qprice{font-family:"Cormorant Garamond","Times New Roman",serif;font-size:19px;margin-top:10px}
+@media(max-width:599px){.qcard{padding:18px 16px 20px}.qcard .capn{font-size:22px}}
+
+/* 材質區：局部放大材質紋理，不顯示整包輪廓 */
+.matcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:8px}
+@media(min-width:700px){.matcards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.matcard{text-align:center}
+.matphoto{display:block;width:104px;height:104px;margin:0 auto 14px;border-radius:50%!important;overflow:hidden;background:var(--mist)}
+.matphoto .ph{display:block!important;width:100%!important;height:100%!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden}
+.matphoto .ph img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important;transform:scale(4.4);transform-origin:50% 72%;border-radius:50%!important}
+.matcard h3{font-family:"Noto Serif TC",serif;font-weight:500;font-size:18px;margin:0 0 2px}
+.matcard .matdesc{font-size:13px;margin:6px 0 4px;color:var(--cocoa)}
+@media(max-width:480px){.matphoto{width:80px;height:80px}}
+
+/* ===== v39：商品比較的材質列也加上局部材質特寫圖 ===== */
+.matrow{display:flex;flex-wrap:wrap;gap:12px 16px}
+.matchip{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--sub);text-align:center}
+.matchip .matphoto{width:52px;height:52px;margin:0}
+table.cmp .matrow{justify-content:flex-start}
 </style>
 <a class="skip" href="#main">跳到主要內容</a>
-<header><div class="wrap bar"><a class="logo" href="#home">ON ME</a><button id="menubtn" aria-expanded="false">選單</button><nav class="main" aria-label="主選單"><a href="#home">首頁</a><a href="#shop">全部商品</a><a href="#compare">商品比較</a><a href="#find">FIND YOUR BAG</a><a href="#sale">特價</a><a href="#promotions">優惠</a><a href="#accessories">配件</a><a href="#lookbook">LOOKBOOK</a><a href="#story">品牌故事</a></nav><div class="tools"><a href="#shop" id="searchlink">搜尋</a><a href="#wishlist">收藏（<span id="wishn">0</span>）</a><a class="cartlink" href="#cart">購物車（<span id="cartn">0</span>）</a></div></div></header>
+<header><div class="wrap bar"><a class="logo" href="#home">ON ME</a><button id="menubtn" aria-expanded="false">選單</button><nav class="main" aria-label="主選單"><a href="#home">首頁</a><a href="#shop">全部商品</a><a href="#compare">商品比較</a><a href="#find">FIND YOUR BAG</a><a href="#accessories">配件</a><a href="#warranty">售後服務</a><a href="#lookbook">LOOKBOOK</a><a href="#story">品牌故事</a></nav><div class="tools"><a href="#shop" id="searchlink">搜尋</a><a href="#wishlist">收藏（<span id="wishn">0</span>）</a><a class="cartlink" href="#cart">購物車（<span id="cartn">0</span>）</a></div></div></header>
 <main id="main" tabindex="-1"></main>
-<footer><div class="wrap"><div class="fcols"><nav class="fcol" aria-label="選購"><h2>選購</h2><a href="#shop">全部商品</a><a href="#compare">商品比較</a><a href="#find">FIND YOUR BAG</a><a href="#sale">特價</a><a href="#promotions">優惠</a><a href="#accessories">配件</a></nav><nav class="fcol" aria-label="客戶服務"><h2>客戶服務</h2><a href="#tracking">訂單進度</a><a href="#faq">常見問題</a><a href="#contact">客服</a><a href="#shipping">運送與配送</a><a href="#payment">付款方式</a><a href="#returns">退貨與退款</a><a href="#warranty">保固與售後</a><a href="#care">商品保養</a><a href="#reviews">顧客評論</a></nav><nav class="fcol" aria-label="購物功能"><h2>購物功能</h2><a href="#wishlist">收藏清單</a><a href="#cart">購物車</a><a href="#checkout">結帳</a><a href="#capacity">容量對照</a><a href="#tryon">AI 試背</a></nav><nav class="fcol" aria-label="關於 ON ME"><h2>關於 ON ME</h2><a href="#story">品牌故事</a><a href="#lookbook">LOOKBOOK</a><a href="#terms">服務條款</a><a href="#privacy">隱私權政策</a></nav></div><div class="fbase"><span class="logo">ON ME</span><span class="en">Carry what feels like you.</span></div></div></footer>
+<footer><div class="wrap"><div class="fcols"><nav class="fcol" aria-label="選購"><h2>選購</h2><a href="#shop">全部商品</a><a href="#compare">商品比較</a><a href="#find">FIND YOUR BAG</a><a href="#accessories">配件</a></nav><nav class="fcol" aria-label="客戶服務"><h2>客戶服務</h2><a href="#tracking">訂單進度</a><a href="#faq">常見問題</a><a href="#contact">客服</a><a href="#shipping">運送與配送</a><a href="#payment">付款方式</a><a href="#returns">退貨與退款</a><a href="#warranty">保固與售後</a><a href="#care">商品保養</a><a href="#reviews">顧客評論</a></nav><nav class="fcol" aria-label="購物功能"><h2>購物功能</h2><a href="#wishlist">收藏清單</a><a href="#cart">購物車</a><a href="#checkout">結帳</a><a href="#capacity">容量對照</a></nav><nav class="fcol" aria-label="關於 ON ME"><h2>關於 ON ME</h2><a href="#story">品牌故事</a><a href="#lookbook">LOOKBOOK</a><a href="#terms">服務條款</a><a href="#privacy">隱私權政策</a></nav></div><div class="fbase"><span class="logo">ON ME</span><span class="en">Carry what feels like you.</span></div></div></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 /* ON ME — 唯一商品資料來源（價格、規格、變體、促銷、政策都改這一份） */
@@ -528,29 +654,29 @@ window.ONME = {
   },
   products: [
     {id:'daily-tote', no:'01', name:'The Daily Tote', zh:'日常托特包', price:2890, category:'tote',
-     size:'32 × 25 × 11 cm', drop:['提把垂墜','25 cm'], weight:'約 650 g', capacity:'約 8–10 L', closure:'磁釦', interior:'1 個主隔層、2 個內袋',
-     carry:['14 吋筆電', 'A4 筆記本', '水瓶', '化妝包', '錢包', '手機'], laptop:'支援 14 吋筆電', bestFor:'日常通勤、上課、工作',
+     size:'32 × 25 × 11 cm', drop:['提把垂墜','25 cm'], strapType:'扁平肩背提把', weight:'約 650 g', capacity:'約 8–10 L', closure:'磁釦', interior:'1 個主隔層、2 個內袋',
+     carry:['14 吋筆電', 'A4 筆記本', '水瓶', '化妝包', '錢包', '手機'], laptop:'支援 14 吋筆電', bestFor:'日常通勤、上課、工作', strapW:2.5,
      detail:'小型霧面金屬 ON ME 銘牌', silhouette:'有結構感的肩背托特',
      intro:'四款之中，唯一確認可以放入 14 吋筆電的包。磁釦開合，內部分為主隔層與兩個內袋，上課或上班要帶的東西可以分開放。',
      pockets:['內袋一','內袋二'], variants:[['vegan-leather','deep-espresso'],['vegan-leather','pure-black'],['vegan-leather','cream'],['vegan-leather','deep-burgundy']],
      main:['vegan-leather','deep-espresso']},
     {id:'croissant', no:'02', name:'The Croissant Crescent Shoulder Bag', zh:'可頌弦月肩背包', price:2490, category:'shoulder',
-     size:'28 × 18 × 8 cm', drop:['肩帶垂墜','約 24 cm'], weight:'約 420 g', capacity:'約 3–4 L', closure:'上方拉鍊', interior:'1 個主隔層、1 個小內袋',
-     carry:['手機', '錢包', '卡夾', '鑰匙', '耳機'], laptop:'不適用（輕便款）', bestFor:'輕便外出、日常休閒',
+     size:'28 × 18 × 8 cm', drop:['肩帶垂墜','約 24 cm'], strapType:'肩背帶', weight:'約 420 g', capacity:'約 3–4 L', closure:'上方拉鍊', interior:'1 個主隔層、1 個小內袋',
+     carry:['手機', '錢包', '卡夾', '鑰匙', '耳機'], laptop:'不適用（輕便款）', bestFor:'輕便外出、日常休閒', strapW:1.8,
      detail:'小型霧面金屬 ON ME 銘牌', silhouette:'弦月弧形肩背包',
      intro:'四款之中官方標示重量最輕的一款。上方拉鍊開合，適合只帶手機、錢包和幾樣隨身小物的日子。',
      pockets:['小內袋'], variants:[['vegan-leather','pure-black'],['vegan-leather','deep-espresso'],['vegan-leather','deep-burgundy']],
      main:['vegan-leather','deep-burgundy']},
     {id:'belted-mellow', no:'03', name:'The Belted Mellow Tote', zh:'腰帶軟皺托特包', price:3290, category:'tote',
-     size:'34 × 24 × 12 cm', drop:['提把垂墜','27 cm'], weight:'約 720 g', capacity:'約 9–11 L', closure:'磁釦＋裝飾腰帶', interior:'1 個主隔層、2 個內袋',
-     carry:['手機', '筆記本', 'A4 文件', '錢包', '化妝包', '水瓶'], laptop:'見下方筆電對照', bestFor:'質感通勤、日常穿搭',
+     size:'34 × 24 × 12 cm', drop:['提把垂墜','27 cm'], strapType:'纖細雙肩帶', weight:'約 720 g', capacity:'約 9–11 L', closure:'磁釦＋裝飾腰帶', interior:'1 個主隔層、2 個內袋',
+     carry:['手機', '筆記本', 'A4 文件', '錢包', '化妝包', '水瓶'], laptop:'見下方筆電對照', bestFor:'質感通勤、日常穿搭', strapW:2.2,
      detail:'小型霧面金屬 ON ME 銘牌', silhouette:'橫向軟塌肩背托特，上緣抓皺、細雙肩帶',
      intro:'橫向的柔軟包身，上緣抓出皺褶，一條細腰帶水平繞過包身中段，迷你金屬釦落在正面中央。有漆皮與麂皮兩種材質，各四色。',
      pockets:['內袋一','內袋二'], variants:[['patent','pure-black'],['patent','deep-espresso'],['patent','butter-yellow'],['patent','baby-blue'],['suede','pure-black'],['suede','deep-espresso'],['suede','deep-burgundy'],['suede','pistachio-green']],
      main:['suede','pistachio-green']},
     {id:'canvas-tote', no:'04', name:'The Minimalist Vertical Canvas Tote', zh:'直式帆布托特包', price:2190, category:'tote',
-     size:'34 × 39 × 8 cm', drop:['肩帶垂墜',null], weight:'約 400 g', capacity:'約 10 L', closure:'開放式袋口', interior:'1 個柔軟分隔內袋',
-     carry:['A4 筆記本', '平板', '水瓶', '錢包', '手機'], laptop:'見下方筆電對照', bestFor:'輕便日常、休閒外出',
+     size:'34 × 39 × 8 cm', drop:['肩帶垂墜','約 27 cm'], strapType:'同布料肩背帶', weight:'約 400 g', capacity:'約 10 L', closure:'開放式袋口', interior:'1 個柔軟分隔內袋',
+     carry:['A4 筆記本', '平板', '水瓶', '錢包', '手機'], laptop:'見下方筆電對照', bestFor:'輕便日常、休閒外出', strapW:3.2,
      detail:'靠近下角的小型霧面金屬 ON ME 銘牌', silhouette:'直式長方形書袋型托特，自然垂墜',
      intro:'直式書袋版型，包身、肩帶與提把結構全部是布料，沒有任何皮革。適合輕便的日常攜帶。',
      pockets:['分隔內袋'], variants:[['cotton-canvas','pure-black'],['cotton-canvas','deep-espresso'],['washed-denim','deep-denim-blue']],
@@ -576,7 +702,7 @@ window.ONME = {
     {id:'acc-floral-pouch', category:'pouch', name:'法式碎花抽繩隨身收納袋', price:290, image:'assets/accessories/acc-floral-pouch-r2.webp', options:[], pairs:[]},
     {id:'acc-cherry-mirror', category:'charm', name:'櫻桃皮質小化妝鏡吊飾', price:290, image:'assets/accessories/acc-cherry-mirror-r2.webp', options:[], pairs:[]}
   ],
-  freeShippingFrom: 3000, // 滿額免運門檻
+  freeShippingFrom: 2500, // 滿額免運門檻
   shippingFee: 100 // 未達門檻的運費
 };
 
@@ -682,10 +808,11 @@ const orderStages=()=>`<ol class="steps"><li><b>訂單成立</b>收到訂單與�
 
 /* ---------- 共用區塊 ---------- */
 function card(p,v=mainV(p),extra=''){return `<article class="pcard"><a href="#product-${p.id}" data-v="${v.id}" aria-label="${esc(p.name)}">${photo(v)}</a>
- <h3><a href="#product-${p.id}" data-v="${v.id}" class="en" style="font-size:21px;text-decoration:none">${p.name}</a>${priceHTML(p.id)}</h3>
- <div class="sub">${p.zh}｜${pmats(p).map(m=>D.materials[m].zh).join('／')}</div><div>${swatches(p)}</div><div class="cardcap"><span>容量 ${p.capacity||'—'}</span>${wishBtn(p.id)}</div>${extra}</article>`}
+ <div class="cbody"><h3 class="ztitle"><a href="#product-${p.id}" data-v="${v.id}">${p.zh}</a></h3><p class="zen">${p.name}</p>
+ <div class="crow"><div class="cswatch">${swatches(p)}</div><span class="cprice">${priceHTML(p.id)}</span></div>
+ <div class="sub cmat">${pmats(p).map(m=>D.materials[m].zh).join('／')}</div><div class="cardcap"><span>容量 ${p.capacity||'—'}</span>${wishBtn(p.id)}</div>${extra}</div></article>`}
 const specShort=p=>`<table><tbody><tr><th>容量</th><td>${cap_(p)}</td></tr><tr><th>尺寸</th><td>${sizeV(p)}</td></tr><tr><th>重量</th><td>${weightV(p)}</td></tr><tr><th>開合</th><td>${p.closure}</td></tr><tr><th>筆電</th><td>${p.laptop}</td></tr></tbody></table>`;
-const quickTable=()=>`<div class="scroll"><table style="min-width:680px"><thead><tr><th>款式</th><th>價格</th><th>容量</th><th>尺寸</th><th>重量</th><th>筆電</th><th>適合情境</th></tr></thead><tbody>${D.products.map(p=>`<tr><td><a href="#product-${p.id}">${p.zh}</a></td><td>${priceHTML(p.id)}</td><td>${cap_(p)}</td><td>${sizeV(p)}</td><td>${weightV(p)}</td><td>${p.laptop}</td><td>${p.bestFor}</td></tr>`).join('')}</tbody></table></div>`;
+const quickPreview=()=>`<div class="qcards">${D.products.map(p=>`<a class="qcard" href="#compare"><span class="qcap">${cap_(p)}</span><h3 class="capn">${p.zh}</h3><p class="sub capen">${p.name}</p><div class="rkrow">${rkOf(p)}</div><div class="qstats"><span>${sizeV(p)}</span><span>${weightV(p)}</span></div><div class="qsw">${swatches(p)}</div><p class="qprice">${priceHTML(p.id)}</p></a>`).join('')}</div>`;
 function saleBlock(){const list=D.products.filter(p=>priceOf(p.id).sale);
  if(!list.length)return '<p class="empty">目前沒有特價商品</p>';
  return `<div class="grid">${list.map(p=>{const x=priceOf(p.id);return card(p,mainV(p),`<p>原價 ${money(x.orig)}，特價 ${money(x.now)}，省 ${money(x.off)}（${x.pct}%）${x.end?`<br><span class="sub">至 ${new Date(x.end).toLocaleString('zh-TW')}</span>`:''}</p><a class="btn" href="#product-${p.id}">查看商品</a>`)}).join('')}</div>`}
@@ -730,6 +857,7 @@ let quiz={step:0,a:[]};
 /* ---------- 頁面 ---------- */
 const head=(en,zh,lead)=>`<h1 class="en">${en}</h1><p>${zh}${lead?'<br><span class="sub">'+lead+'</span>':''}</p>`;
 const FREE=()=>money(D.freeShippingFrom), FEE=()=>money(D.shippingFee);
+if(!document.querySelector('.ticker')){const tk=`全館滿 ${money(D.freeShippingFrom)} 免運　｜　台灣本島 3–5 個工作天出貨　｜　享 7 日鑑賞期退換貨保障`;document.body.insertAdjacentHTML('afterbegin',`<div class="ticker" aria-label="購物資訊"><div class="tk"><span>${tk}</span><span aria-hidden="true">${tk}</span></div></div>`)}
 const SHIPCOPY='訂單確認後，預計於 3–5 個工作天內安排出貨。實際到貨時間依物流業者配送狀況為準。';
 const FEECOPY=()=>`台灣本島單筆訂單滿 ${FREE()} 即享免運優惠；未達免運門檻則酌收 ${FEE()} 運費。`;
 const AFTERCOPY='ON ME 重視每一件商品的品質與使用體驗。如收到商品後發現異常或有商品相關問題，歡迎透過客服信箱與我們聯繫，我們將依商品實際狀況及適用法規協助處理。';
@@ -749,7 +877,9 @@ const FAQ=[
  ['訂單追蹤',[['如何查詢訂單？','到「訂單進度」頁輸入訂單編號與 Email。線上訂單開放後即可查詢。']]]];
 const faqHTML=n=>FAQ.slice(0,n).map(([c,l])=>`<h3 style="margin-top:28px">${c}</h3><div class="faq">${l.map(([q,a])=>`<details><summary>${q}</summary><p>${a||'相關資訊請洽客服。'}</p></details>`).join('')}</div>`).join('');
 const serviceBlocks=()=>`<div class="svc-band"><div class="wrap"><h2>服務與協助</h2><ul class="svc">${[['#shipping','運送與配送','免運門檻、出貨時間與配送說明'],['#returns','退貨與退款','七日解除契約權與退款方式'],['#warranty','保固與售後','瑕疵處理與售後保障'],['#contact','聯絡客服','留下你的問題，客服信箱待公布']].map(([h,b,t])=>`<li><a href="${h}"><b>${b}</b><span>${t}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ul></div></div>`;
-const materialGuide=()=>`<div class="scroll"><table style="min-width:520px"><thead><tr><th>材質</th><th>外觀</th><th>哪些款式有</th></tr></thead><tbody>${[['亮面純素皮革','帶光澤的皮革紋理','日常托特包、可頌弦月肩背包'],['漆皮','高亮面、反光明顯','腰帶軟皺托特包（4 色）'],['麂皮','霧面、細緻絨毛感','腰帶軟皺托特包（4 色，含開心果綠）'],['棉帆布／水洗丹寧','布料織紋，整包皆為布料','直式帆布托特包']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+const MATSWATCH={'vegan-leather':'daily-tote__vegan-leather__deep-espresso','patent':'belted-mellow__patent__pure-black','suede':'belted-mellow__suede__pistachio-green','cotton-canvas':'canvas-tote__cotton-canvas__pure-black','washed-denim':'canvas-tote__washed-denim__deep-denim-blue'};
+const matSwatch=k=>{const v=V(MATSWATCH[k]);return `<span class="matphoto">${photo(v,0,false)}</span>`};
+const materialGuide=()=>`<div class="matcards">${[['vegan-leather','帶光澤的皮革紋理','日常托特包、可頌弦月肩背包'],['patent','高亮面、反光明顯','腰帶軟皺托特包（4 色）'],['suede','霧面、細緻絨毛感','腰帶軟皺托特包（4 色，含開心果綠）'],['cotton-canvas','天然棉布織紋','直式帆布托特包'],['washed-denim','水洗丹寧織紋','直式帆布托特包']].map(([k,appear,who])=>`<article class="matcard">${matSwatch(k)}<h3>${D.materials[k].zh}</h3><p class="sub">${D.materials[k].en}</p><p class="matdesc">${appear}</p><p class="sub">${who}</p></article>`).join('')}</div>`;
 const steps=()=>`<ol class="steps"><li><b>選款式</b>比較價格、容量與規格</li><li><b>選材質與顏色</b>照片與名稱同步切換</li><li><b>加入購物車</b>隨時調整數量</li><li><b>確認訂單</b>核對商品與金額</li></ol>`;
 const cafe=()=>{const v=V('belted-mellow__suede__deep-burgundy');return {v,src:'assets/campaign/cafe_belted-suede-burgundy.webp',alt:'模特兒在露天咖啡座肩背深酒紅麂皮腰帶軟皺托特包'}};
 const cafeImg=(lazy=true)=>`<span class="ph"><img src="${cafe().src}" width="1180" height="885" alt="${cafe().alt}"${lazy?' loading="lazy"':''}></span>`;
@@ -757,7 +887,7 @@ const cafeImg=(lazy=true)=>`<span class="ph"><img src="${cafe().src}" width="118
 const pages={
 home(){return `<section class="hero-full" aria-label="主視覺"><img src="assets/campaign/hero_cafe_wide.webp" width="1774" height="887" alt="${cafe().alt}"><div class="light" aria-hidden="true"></div><div class="hero-copy"><h1 class="en">Carry what<br>feels like you.</h1><p>為上課、上班和每個平常下午準備的四款包。</p><p><a class="btn on-dark solid2" href="#shop">Shop Now 選購包款</a> <a class="btn on-dark" href="#find">開始找你的包包</a></p><p class="credit">腰帶軟皺托特包｜深酒紅麂皮　<a href="#product-belted-mellow" data-v="belted-mellow__suede__deep-burgundy">${money(priceOf(BM).now)}</a></p></div></section>
 <div class="wrap"><section class="block first"><h2>四款包款</h2><div class="grid">${D.products.map(p=>card(p)).join('')}</div></section>
-<section class="block"><h2>容量與規格</h2>${quickTable()}<p style="margin-top:16px"><a class="btn" href="#compare">打開完整比較</a></p></section>
+<section class="block"><h2>容量與規格</h2>${quickPreview()}<p style="margin-top:16px"><a class="btn" href="#compare">打開完整比較</a></p></section>
 <section class="block split"><div><h2 class="en">Find Your Bag</h2><p>今天要去哪、要帶什麼、喜歡什麼觸感？五個小問題，幫你找到像你的那一款。</p><a class="btn solid" href="#find">開始找你的包包</a></div><a href="#product-croissant">${photo(mainV(P(CR)))}</a></section>
 <section class="block split"><a href="#lookbook">${cafeImg()}</a><div><h2 class="en">Lookbook</h2><p>咖啡座上的深酒紅麂皮，配深咖啡色大衣與米白針織。</p><a class="btn" href="#lookbook">看穿搭靈感</a></div></section>
 <section class="block"><h2>材質怎麼分</h2>${materialGuide()}</section>
@@ -781,14 +911,14 @@ product(pid){const p=P(pid);
  return `<div class="wrap"><p class="sub"><a href="#shop">全部商品</a>／${p.zh}</p><div class="split"><div><div id="stage"></div><div class="thumbs" id="thumbs"></div><p class="sub" id="missing"></p></div>
  <div><h1 class="en">${p.name}</h1><p>${p.zh}</p><p style="font-size:22px">${priceHTML(pid)}</p><div id="chooser"></div>
  <div class="field"><label for="qty">數量</label><input id="qty" type="number" min="1" max="99" value="1"></div>
- <button class="solid" id="addbtn" style="width:100%">加入購物車</button><p>${wishBtn(pid)}<span class="sub">　滿 NT$3,000 免運</span></p>${specShort(p)}</div></div>
- <div class="anchors">${[['intro','商品介紹'],['spec','商品規格'],['mat','材質與顏色'],['carequide','保養指南'],['space','容量與收納'],['offer','價格與優惠'],['care','配送與售後'],['rev','顧客評價'],['rel','相關商品']].map(a=>`<button data-go="${a[0]}">${a[1]}</button>`).join('')}</div>
+ <button class="solid" id="addbtn" style="width:100%">加入購物車</button><p>${wishBtn(pid)}<span class="sub">　滿 ${FREE()} 免運</span></p>${specShort(p)}</div></div>
+ <div class="anchors">${[['intro','商品介紹'],['spec','商品規格'],['mat','材質與顏色'],['carequide','保養指南'],['space','容量與收納'],['care','配送與售後'],['rev','顧客評價'],['rel','相關商品']].map(a=>`<button data-go="${a[0]}">${a[1]}</button>`).join('')}</div>
  <section class="block" id="intro"><h2>商品介紹</h2><p>${p.intro}</p></section>
  ${capacityBlock(p)}
- <section class="block" id="spec"><h2>商品規格</h2><table><tbody><tr><th>尺寸</th><td>${sizeV(p)}</td></tr><tr><th>${p.drop[0]}</th><td>${val(p.drop[1])}</td></tr><tr><th>重量</th><td>${weightV(p)}</td></tr><tr><th>容量</th><td>${val(p.capacity)}</td></tr><tr><th>開合方式</th><td>${p.closure}</td></tr><tr><th>版型</th><td>${p.silhouette}</td></tr><tr><th>設計細節</th><td>${p.detail}</td></tr></tbody></table></section>
+ <section class="block" id="spec"><h2>商品規格</h2><table><tbody><tr><th>尺寸</th><td>${sizeV(p)}</td></tr><tr><th>${p.drop[0]}</th><td>${val(p.drop[1])}</td></tr><tr><th>提把／肩帶款式</th><td>${p.strapType}</td></tr><tr><th>重量</th><td>${weightV(p)}</td></tr><tr><th>容量</th><td>${val(p.capacity)}</td></tr><tr><th>開合方式</th><td>${p.closure}</td></tr><tr><th>版型</th><td>${p.silhouette}</td></tr><tr><th>設計細節</th><td>${p.detail}</td></tr></tbody></table></section>
  <section class="block" id="mat"><h2>材質與顏色</h2><table><tbody>${pmats(p).map(m=>`<tr><th>${D.materials[m].zh}</th><td>${D.materials[m].en}<br>${p.variants.filter(v=>v[0]===m).map(v=>dot(v[1])+' '+colorName(v[1])).join('<br>')}</td></tr>`).join('')}<tr><th>保養方式</th><td>見下方<button type="button" class="textbtn" data-go="carequide">保養指南</button></td></tr><tr><th>與實品的差異</th><td>照片經過燈光與後製，實際顏色與質感可能因螢幕設定而略有不同；材質說明以上方文字為準。</td></tr></tbody></table></section>
  <section class="block" id="carequide"><h2>保養指南<br><span class="sub">Care Guide</span></h2>${careGuide(p)}</section>
- <section class="block" id="offer"><h2>價格與優惠</h2><table><tbody><tr><th>售價</th><td>${priceHTML(pid)}</td></tr><tr><th>目前特價</th><td>${priceOf(pid).off?'特價中，見上方價格':'目前沒有特價'}</td></tr><tr><th>運費</th><td>${FEECOPY()}</td></tr><tr><th>組合優惠與折扣碼</th><td>目前沒有進行中的活動，<a href="#promotions">查看優惠頁</a></td></tr></tbody></table></section>
+ 
  <section class="block" id="care"><h2>配送、付款與售後</h2><table><tbody><tr><th>配送</th><td>${SHIPCOPY}<br><a href="#shipping">運送與配送</a></td></tr><tr><th>付款</th><td>信用卡、LINE Pay、Apple Pay、ATM 轉帳、貨到付款皆尚未開放。<a href="#payment">付款方式</a></td></tr><tr><th>退貨與退款</th><td>${RETURNCOPY}<br><a href="#returns">退貨與退款</a></td></tr><tr><th>瑕疵與商品問題</th><td>${AFTERCOPY}</td></tr><tr><th>保固</th><td>正式保固期限、範圍與排除條件尚未確定，確認後公布。<a href="#warranty">保固與售後</a></td></tr></tbody></table></section>
  <section class="block" id="rev"><h2>顧客評價</h2>${reviewList(pid)}<a href="#reviews">撰寫評論</a></section>
  <section class="block"><h2>專屬配件加購</h2><p>可複選，勾選後與包款一併加入購物車。</p>${accBlock('pick')}</section>
@@ -806,13 +936,13 @@ promotions(){return `<div class="wrap">${head('Promotions','優惠活動')}${pro
 accessories(){return `<div class="wrap">${head('Accessories','配件')}${accBlock('buy')}<h2 style="margin-top:36px">包款搭配</h2><p>配件上架後，這裡會列出適合各包款的搭配。</p></div>`},
 
 lookbook(){const stills=[...D.products.map(mainV),V('canvas-tote__cotton-canvas__pure-black')];
- return `<div class="wrap">${head('Lookbook','穿搭靈感')}<div class="opts">${['上身穿搭','光影靜物'].map((c,i)=>`<button data-lb="${i}" aria-pressed="${lb===i}">${c}</button>`).join('')}</div>${lb===0?`<article>${cafeImg()}<p style="margin-top:12px">Café Outfit｜深咖啡大衣、米白針織、腰帶軟皺托特包（深酒紅麂皮）｜${priceHTML(BM)}</p><a class="btn" href="#product-${BM}" data-v="${cafe().v.id}">View Product 查看商品</a></article>`:`<div class="grid">${stills.map(v=>`<article><a href="#product-${v.pid}" data-v="${v.id}">${photo(v)}</a><p style="margin-top:10px">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${priceHTML(v.pid)}<br><a href="#product-${v.pid}" data-v="${v.id}">View Product</a></p></article>`).join('')}</div>`}</div>`},
+ return `<div class="wrap">${head('Lookbook','')}<div class="opts">${['上身穿搭','光影靜物'].map((c,i)=>`<button data-lb="${i}" aria-pressed="${lb===i}">${c}</button>`).join('')}</div>${lb===0?`<article>${cafeImg()}<p style="margin-top:12px">Café Outfit｜深咖啡大衣、米白針織、腰帶軟皺托特包（深酒紅麂皮）｜${priceHTML(BM)}</p><a class="btn" href="#product-${BM}" data-v="${cafe().v.id}">View Product 查看商品</a></article>`:`<div class="grid">${stills.map(v=>`<article><a href="#product-${v.pid}" data-v="${v.id}">${photo(v)}</a><p style="margin-top:10px">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${priceHTML(v.pid)}<br><a href="#product-${v.pid}" data-v="${v.id}">View Product</a></p></article>`).join('')}</div>`}</div>`},
 
-story(){return `<div class="tone"><div class="wrap">${head('Our Story','品牌故事')}<blockquote>“A bag becomes yours when it becomes part of your day.”</blockquote><div style="max-width:900px">${cafeImg()}</div>
- <section lang="en"><h2 class="en" style="margin-top:32px">Story</h2><p>“We started ON ME with a simple belief: a good bag should belong in everyday life. It follows you to class, work, cafés, dates, trips, and ordinary afternoons. It carries the little things you need and gradually collects traces of your life. Eventually, it stops feeling like just another accessory. It becomes yours. That’s the kind of bag ON ME wants to make.”</p>
- <h2 class="en">Why ON ME?</h2><p>“ON ME can mean something carried ‘on me’. But it also represents a simple feeling: ‘This feels like me.’ We believe choosing a bag shouldn’t be about chasing someone else’s style. It should feel natural, personal, and easy to live with.”</p>
- <h2 class="en">Values</h2><table style="max-width:480px"><tbody><tr><th>01</th><td>EVERYDAY</td></tr><tr><th>02</th><td>EASY TO STYLE</td></tr><tr><th>03</th><td>MADE FOR YOU</td></tr></tbody></table>
- <blockquote style="margin-top:32px">“Not because everyone is wearing it. Because it feels like me.”</blockquote><p>“Whatever your day looks like, take something that feels like you.”</p><p>ON ME<br>“Carry what feels like you.”</p></section></div></div>`},
+story(){return `<div class="tone"><div class="wrap">${head('Our Story','品牌故事')}<blockquote>「包包，應該陪你走過每一天。」</blockquote><div style="max-width:900px">${cafeImg()}</div>
+ <section><h2 style="margin-top:32px">品牌故事</h2><p>我們從一個簡單的想法開始：好用的包包，應該自然地融入日常生活。它陪你去上課、上班、到咖啡店、赴約、旅行，也陪你度過平凡的午後。它裝著你需要的小東西，也慢慢留下你生活的痕跡。久了，它就不再只是一件配件，而是真正屬於你的包。這就是 ON ME 想做的包。</p>
+ <h2>為什麼叫 ON ME？</h2><p>ON ME 可以理解為「在我身上」，帶著它出門。也代表一種很單純的感覺：「這就是我。」我們相信選一個包，不該是追逐別人的風格，而應該自然、個人，而且能長久相處。</p>
+ <h2>我們的價值</h2><table style="max-width:480px"><tbody><tr><th>01</th><td>日常生活</td></tr><tr><th>02</th><td>輕鬆好搭</td></tr><tr><th>03</th><td>為你而做</td></tr></tbody></table>
+ <blockquote style="margin-top:32px">「不是因為大家都在背，而是因為它像我。」</blockquote><p>無論你的每一天是什麼樣子，選一個讓你覺得像自己的包。</p><p>ON ME<br>「帶著像自己的東西出門。」</p></section></div></div>`},
 
 reviews(){return `<div class="wrap">${head('Reviews','顧客評論','你寫下的評論目前保存在這台裝置。')}${reviewList()}
  <form id="rform" novalidate style="max-width:560px;margin-top:28px"><h2>撰寫評論</h2><div class="field"><label for="rv">商品、顏色與材質</label><select id="rv">${variants.map(v=>`<option value="${v.id}">${P(v.pid).zh}｜${D.colors[v.c].zh}｜${D.materials[v.m].zh}</option>`).join('')}</select></div>
@@ -835,7 +965,7 @@ care(){return `<div class="wrap">${head('Product Care','商品保養')}${Object.
 
 terms(){return `<div class="wrap">${head('Terms & Conditions','服務條款')}<table><tbody><tr><th>價格</th><td>商品價格以商品頁顯示為準，金額以新台幣計。</td></tr><tr><th>運費與配送</th><td>${FEECOPY()}${SHIPCOPY}</td></tr><tr><th>付款</th><td>付款方式目前尚未開放，開放前不會收款或成立訂單。</td></tr><tr><th>退貨與退款</th><td>${RETURNCOPY}詳見<a href="#returns">退貨與退款</a>。</td></tr><tr><th>保固與售後</th><td>尚未訂定正式保固期限，詳見<a href="#warranty">保固與售後</a>。</td></tr><tr><th>消費者權利</th><td>本網站條款不排除消費者依法享有的權利。</td></tr><tr><th>營運者名稱與負責人</th><td>${TBC}</td></tr><tr><th>營業地址與聯絡方式</th><td>${TBC}</td></tr><tr><th>消費申訴方式</th><td>${TBC}</td></tr></tbody></table></div>`},
 
-privacy(){return `<div class="wrap">${head('Privacy Policy','隱私權政策','本頁說明這個網站目前實際處理資料的方式。')}<table><tbody><tr><th>購物車、收藏、折扣碼</th><td>保存在你目前使用的瀏覽器，不會傳到伺服器，換裝置不會同步。</td></tr><tr><th>評論</th><td>你寫下的評論只保存在這台裝置。</td></tr><tr><th>結帳與客服表單</th><td>目前填寫的內容不會被儲存或傳送。</td></tr><tr><th>AI 試背照片</th><td>照片只留在瀏覽器，不上傳、不儲存；離開頁面或按「刪除照片」就清除。</td></tr><tr><th>資料蒐集單位</th><td>營運者名稱與聯絡方式${TBC}</td></tr><tr><th>正式開放訂單後</th><td>會依實際蒐集的資料項目、用途與保存期間更新本頁。</td></tr></tbody></table></div>`},
+privacy(){return `<div class="wrap">${head('Privacy Policy','隱私權政策','本頁說明這個網站目前實際處理資料的方式。')}<table><tbody><tr><th>購物車、收藏、折扣碼</th><td>保存在你目前使用的瀏覽器，不會傳到伺服器，換裝置不會同步。</td></tr><tr><th>評論</th><td>你寫下的評論只保存在這台裝置。</td></tr><tr><th>結帳與客服表單</th><td>目前填寫的內容不會被儲存或傳送。</td></tr><tr><th>資料蒐集單位</th><td>營運者名稱與聯絡方式${TBC}</td></tr><tr><th>正式開放訂單後</th><td>會依實際蒐集的資料項目、用途與保存期間更新本頁。</td></tr></tbody></table></div>`},
 
 tracking(){return `<div class="wrap">${head('Order Tracking','訂單與運送進度')}<form id="kform" novalidate style="max-width:560px"><div class="field"><label for="kn">訂單編號</label><input id="kn"></div><div class="field"><label for="ke">下單 Email</label><input id="ke" type="email" autocomplete="email"></div><p class="err" id="kerr" role="alert"></p><button class="solid">查詢進度</button><p id="kok" role="status"></p></form><h2 style="margin-top:36px">配送階段</h2>${orderStages()}</div>`},
 
@@ -858,8 +988,8 @@ capacity(){const ps=D.products,all=Object.keys(ITEMS).filter(n=>ps.some(p=>p.car
  const st=(p,n)=>{const has=p.carry.map(itemName).includes(n);if(n==='14 吋筆電')return p.id==='daily-tote'?'<span class="tag ok">已確認</span>':'<span class="dash">—</span>';return has?'<span class="yes">可放</span>':'<span class="dash">—</span>'};
  const th=ps.map(p=>`<th>${p.zh}</th>`).join('');
  const spec=[['價格',p=>priceHTML(p.id)],['外部尺寸',sizeV],['重量',weightV],['容量（Approx.）',cap_],['主隔層',p=>BOX[p.id][0].join(' × ')+' cm'],['內袋',p=>BOX[p.id].slice(1).map(b=>b.join(' × ')).join('；')+' cm'],['14 吋筆電',p=>p.laptop]];
- return `<div class="wrap">${head('Capacity Guide','容量與收納對照','四款包的容量、隔層與可收納物品放在同一張表，方便比較。')}
- <h2>規格與隔層</h2><div class="scroll"><table style="min-width:720px"><thead><tr><th></th>${th}</tr></thead><tbody>${spec.map(([l,f])=>`<tr><th>${l}</th>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ return `<div class="wrap">${head('Capacity Guide','容量與收納對照','依容量、重量與尺寸整理，最大與最輕便的款式會標示出來。')}
+ <div class="capcards">${ps.map(p=>`<article class="capcard"><a href="#product-${p.id}">${photo(mainV(p))}</a><div class="capbody"><h3 class="capn">${p.zh}</h3><p class="sub capen">${p.name}</p><p class="capdesc">${p.silhouette}，適合${p.bestFor}。</p><div class="rkrow">${rkOf(p)}</div><div class="cdots">${[...new Set(p.variants.map(v=>v[1]))].map(c=>`<span class="cdot"><i style="background:${D.colors[c].hex}"></i><em>${D.colors[c].zh}</em></span>`).join('')}</div><dl class="capspec"><div><dt>容量</dt><dd>${cap_(p)}</dd></div><div><dt>尺寸</dt><dd>${sizeV(p)}</dd></div><div><dt>重量</dt><dd>${weightV(p)}</dd></div><div><dt>材質</dt><dd>${pmats(p).map(m=>D.materials[m].zh).join('、')}</dd></div><div><dt>筆電</dt><dd>${p.laptop}</dd></div></dl></div></article>`).join('')}</div>
  <h2 style="margin-top:40px">筆電放得下嗎？</h2>${lapTable(ps)}<h2 style="margin-top:40px">可收納物品</h2><div class="scroll"><table style="min-width:720px"><thead><tr><th>物品（尺寸 cm）</th>${th}</tr></thead><tbody>${all.map(n=>`<tr><th>${n}<br><small class="sub">${ITEMS[n].size.join(' × ')}</small></th>${ps.map(p=>`<td>${st(p,n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <p class="note">表中的收納內容依物品尺寸安排。</p>
  <p class="sub">內部空間依各包款內部尺寸整理，單位為公分。</p></div>`},
@@ -935,8 +1065,8 @@ function setupProduct(pid){const p=P(pid);seen=[pid,...seen.filter(i=>i!==pid)].
  draw()}
 function setupCompare(){const draw=()=>{const l=D.products.filter(p=>cmp.sel.includes(p.id));
  if(l.length<2){$('#cmp').innerHTML='<p class="empty">請至少勾選兩款。</p>';return}
- const rows=[['價格',p=>priceHTML(p.id)],['Capacity 容量',cap_],['Dimensions 尺寸',p=>sizeV(p)],['Weight 重量',p=>weightV(p)],['Laptop 筆電',p=>p.laptop],['What Fits 收納示意',p=>p.carry.join('、')],['Best For 適合情境',p=>p.bestFor],['材質',p=>pmats(p).map(m=>D.materials[m].zh).join('、')],['提把／肩帶垂墜',p=>val(p.drop[1])],['開合方式',p=>p.closure],['內部隔層',p=>p.interior],['顏色',p=>pmats(p).map(m=>(pmats(p).length>1?D.materials[m].zh+'：':'')+p.variants.filter(v=>v[0]===m).map(v=>D.colors[v[1]].zh).join('、')).join('<br>')]];
- $('#cmp').innerHTML=`<table class="cmp" style="--n:${l.length}"><thead><tr><th>款式</th>${l.map(p=>`<td><a href="#product-${p.id}">${photo(mainV(p))}</a><b>${p.zh}</b><br><span class="sub">${p.name}</span></td>`).join('')}</tr></thead><tbody>${rows.map(([n,f])=>{const c=l.map(f),diff=new Set(c).size>1;return cmp.diff&&!diff?'':`<tr class="${diff?'diff':''}"><th>${n}</th>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;$('#cmp').querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.label=(c.closest('table').querySelectorAll('thead td b')[i-1]||{}).textContent||''}))};
+ const rows=[['款式描述',p=>`${p.silhouette}，適合${p.bestFor}`],['價格',p=>priceHTML(p.id)],['Capacity 容量',p=>cap_(p)+rkTag(p.id,bigId,smallId,'最大容量','最小容量')],['大小定位',p=>TIER[p.id]],['Dimensions 尺寸',p=>sizeV(p)+rkTag(p.id,bigVolId,smallVolId,'體積最大','體積最小')],['Weight 重量',p=>weightV(p)+rkTag(p.id,heavyId,lightId,'偏厚重','偏輕便')],['Laptop 筆電',p=>p.laptop],['What Fits 收納示意',p=>p.carry.join('、')],['Best For 適合情境',p=>p.bestFor],['材質',p=>`<div class="matrow">${pmats(p).map(m=>`<span class="matchip">${matSwatch(m)}<em>${D.materials[m].zh}</em></span>`).join('')}</div>`],['提把／肩帶款式',p=>p.strapType],['提把／肩帶垂墜',p=>val(p.drop[1])],['提把／肩帶寬度',p=>`約 ${p.strapW} cm`+rkTag(p.id,wideId,narrowId,'最寬','最窄')],['開合方式',p=>p.closure],['內部隔層',p=>p.interior],['顏色',p=>cdotsOf(p)]];
+ $('#cmp').innerHTML=`<table class="cmp" style="--n:${l.length}"><thead><tr><th>款式</th>${l.map(p=>`<td><a href="#product-${p.id}">${photo(mainV(p))}</a><b>${p.zh}</b><br><span class="sub">${p.name}</span><br>${rkOf(p)}${p.laptop.includes('不適用')?'':'<span class="rk">可放筆電</span>'}</td>`).join('')}</tr></thead><tbody>${rows.map(([n,f])=>{const c=l.map(f),diff=new Set(c).size>1;return cmp.diff&&!diff?'':`<tr class="${diff?'diff':''}"><th>${n}</th>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;$('#cmp').querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.label=(c.closest('table').querySelectorAll('thead td b')[i-1]||{}).textContent||''}))};
  $('#main').onchange=e=>{if(e.target.id==='onlydiff')cmp.diff=e.target.checked;else cmp.sel=$$('#picks input:checked').map(i=>i.value);draw()};draw()}
 function clearTry(){if(tryURL){URL.revokeObjectURL(tryURL);tryURL=null}}
 function setupTry(){const bag=()=>$('#tbag').innerHTML=photo(V($('#tv').value));const prev=()=>{$('#tprev').innerHTML=tryURL?`<span class="ph"><img src="${tryURL}" alt="你選擇的穿搭照片預覽"></span>`:'<span class="ph missing">尚未選擇照片</span>';$('#tdel').disabled=!tryURL};
@@ -982,6 +1112,20 @@ function returnSim(n){const code='RT'+String(Math.abs([...n].reduce((a,c)=>a*33+
  return `<p>退貨申請編號 <b>${code}</b></p><ol class="stepper trk">${steps.map((t,i)=>`<li${i===0?' class="done"':''}${i===1?' aria-current="step"':''}><b>${t}</b></li>`).join('')}</ol><p>寄回方式：超商或郵局寄回，寄件單與包裝說明會寄至你的信箱。檢驗通過後，款項會退回原付款方式。</p>${DEMO_NOTE}`}
 function returnForm(){return `<h2 style="margin-top:44px">線上申請退貨</h2><p>填寫以下資料，會產生退貨申請編號與處理進度。</p><form id="rsform" novalidate style="max-width:560px"><div class="field"><label for="rn">訂單編號</label><input id="rn"></div><div class="field"><label for="rp">退貨商品</label><select id="rp"><option value="">請選擇</option>${D.products.map(p=>`<option>${p.zh}</option>`).join('')}</select></div><div class="field"><label for="rr">退貨原因</label><select id="rr"><option value="">請選擇</option><option>尺寸或款式不合適</option><option>與想像不同</option><option>商品有瑕疵</option><option>其他原因</option></select></div><p class="err" id="rserr" role="alert"></p><button class="solid">送出申請</button></form><div id="rsout" role="status"></div>`}
 
+const CAPMAX={'daily-tote':10,'croissant':4,'belted-mellow':11,'canvas-tote':10},WGT={'daily-tote':650,'croissant':420,'belted-mellow':720,'canvas-tote':400};
+const bigId=Object.keys(CAPMAX).reduce((a,b)=>CAPMAX[a]>=CAPMAX[b]?a:b), lightId=Object.keys(WGT).reduce((a,b)=>WGT[a]<=WGT[b]?a:b);
+const smallId=Object.keys(CAPMAX).reduce((a,b)=>CAPMAX[a]<=CAPMAX[b]?a:b), heavyId=Object.keys(WGT).reduce((a,b)=>WGT[a]>=WGT[b]?a:b);
+const STRAPW=Object.fromEntries(D.products.map(p=>[p.id,p.strapW]));
+const wideId=Object.keys(STRAPW).reduce((a,b)=>STRAPW[a]>=STRAPW[b]?a:b), narrowId=Object.keys(STRAPW).reduce((a,b)=>STRAPW[a]<=STRAPW[b]?a:b);
+const volOf=p=>{const d=dims(p);return d?d.reduce((a,b)=>a*b,1):0};
+const volMap=Object.fromEntries(D.products.map(p=>[p.id,volOf(p)]));
+const bigVolId=Object.keys(volMap).reduce((a,b)=>volMap[a]>=volMap[b]?a:b), smallVolId=Object.keys(volMap).reduce((a,b)=>volMap[a]<=volMap[b]?a:b);
+const rkTag=(id,bid,sid,bl,sl)=>id===bid?` <span class="rk mini">${bl}</span>`:id===sid?` <span class="rk mini">${sl}</span>`:'';
+const TIER={'belted-mellow':'最大容量','croissant':'最小容量','daily-tote':'中量','canvas-tote':'中量'};
+const rkOf=p=>[TIER[p.id],p.id===lightId?'最輕便':''].filter(Boolean).map(t=>`<span class="rk">${t}</span>`).join('');
+const lapText=p=>{const ok=LAPREF.filter(([n])=>/可放|已確認/.test(lapStatus(p,n).replace(/<[^>]+>/g,''))).map(([n])=>n.replace(' 吋筆電',''));return ok.length?`${ok.join('、')} 吋筆電`:'不適用（輕便款）'};
+D.products.forEach(p=>{p.laptop=lapText(p)});
+const cdotsOf=p=>`<div class="cdots">${[...new Set(p.variants.map(v=>v[1]))].map(c=>`<span class="cdot"><i style="background:${D.colors[c].hex}"></i><em>${D.colors[c].zh}</em></span>`).join('')}</div>`;
 function render(top=true){
  let h=location.hash.slice(1)||'home';let pid=null,name=h;
  if(h.startsWith('product-')){pid=h.slice(8);name='product'}
