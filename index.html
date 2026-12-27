@@ -1145,5 +1145,12 @@ window.ONME_API={variants,totals,priceOf,recommend,gallery,mainV,render};
 window.ONME_FIT={plan,pack,clash,BOX,itemName};
 })();
 </script>
-
+<script>
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => {
+    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U') || (e.metaKey && e.altKey && ['I','J','U'].includes(e.key.toUpperCase()))) {
+      e.preventDefault();
+    }
+  });
+</script>
 </body></html>
